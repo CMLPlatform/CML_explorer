@@ -1511,8 +1511,8 @@ function mdToHtml(md, refs) {
   const inline = t => {
     let h = esc(t).replace(/&lt;br\s*\/?&gt;/gi, "<br>").replace(/`([^`]+)`/g, "<code>$1</code>")
       .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[^*\w])[*_]([^*_]+)[*_](?!\w)/g, "$1<i>$2</i>");
-    h = h.replace(/【([^】]*)】/g, (m, x) => (x.match(/W\d+/g) || []).map(w => `[${w}]`).join(""));
-    h = h.replace(/\[(W\d+)\]/g, (m, id) => num.has(id) ? `<sup><a href="#ref-${id}" data-ref="${id}">${num.get(id)}</a></sup>` : "");
+    h = h.replace(/【([^】]*)】/g, (m, x) => (x.match(/[WH]\d+/g) || []).map(w => `[${w}]`).join(""));
+    h = h.replace(/\[([WH]\d+)\]/g, (m, id) => num.has(id) ? `<sup><a href="#ref-${id}" data-ref="${id}">${num.get(id)}</a></sup>` : "");
     h = h.replace(/<\/sup>\s*<sup>/g, "</sup><sup>,</sup><sup>");
     names.forEach(n => { const e = esc(n); if (h.includes(e)) h = h.split(e).join(`<button class="who" data-open="${esc(byName.get(n).id)}">${e}</button>`); });
     return h;
@@ -1544,7 +1544,7 @@ const byName = new Map(people.map(p => [p.name, p]));
 function renderAsk() {
   checkApi().then(api => {
     $("askIntro").innerHTML = api
-      ? `<p class="pane-intro">Ask questions about CML research. The assistant searches the papers of current CML staff since 2010 (titles, abstracts, keywords from OpenAlex) and staff profiles, and cites the papers it uses. It sees abstracts, not full texts. Model: ${esc(api.model || "?")} (${({ anthropic: "Claude", mistral: "Mistral", hf: "Hugging Face", local: "local" })[api.provider] || esc(api.provider)}, ${esc(api.mode)} mode)${api.problem ? ` · <b>${esc(api.problem)}</b>` : ""}.</p>
+      ? `<p class="pane-intro">Ask questions about CML research. The assistant searches the papers and PhD theses of current CML staff and their staff profiles, and cites what it uses. ${api.coverage ? `It reads the full text of ${api.coverage.full_text.toLocaleString("en")} of ${api.coverage.documents.toLocaleString("en")} documents (${api.coverage.theses.toLocaleString("en")} theses); for the others it sees the title and abstract.` : "It sees titles and abstracts."} Model: ${esc(api.model || "?")} (${({ anthropic: "Claude", mistral: "Mistral", hf: "Hugging Face", local: "local" })[api.provider] || esc(api.provider)}, ${esc(api.mode)} mode)${api.problem ? ` · <b>${esc(api.problem)}</b>` : ""}.</p>
          <div class="examples" style="margin-top:6px">Try: ${ASK_EXAMPLES.map(x => `<button type="button" class="chip" data-askq="${esc(x)}">${esc(x)}</button>`).join("")}</div>`
       : ASSISTANT_URL && !ASSISTANT_URL.startsWith("__") && location.protocol !== "file:"
       ? `<p class="pane-intro"><b>The online assistant does not answer.</b> After a quiet period it needs up to a minute to start. <button type="button" class="link" id="askRetry">Try again</button></p>`
@@ -1556,10 +1556,10 @@ function renderAsk() {
   $("askScope").style.marginBottom = sp ? "8px" : "0";
   $("askLog").innerHTML = ask.msgs.map((m, k) => m.role === "user" ? `<div class="msg user">${esc(m.content)}</div>`
     : m.error ? `<div class="msg bot err">${esc(m.error)}</div>`
-    : `<div class="msg bot">${m.steps && m.steps.length ? `<div class="steps">Looked up: ${m.steps.map(s => esc(s.tool.replace("_", " ") + (s.input.query ? ` “${s.input.query}”` : s.input.name ? ` ${s.input.name}` : ""))).join(" · ")}</div>` : ""}
+    : `<div class="msg bot">${m.steps && m.steps.length ? `<div class="steps">Looked up: ${m.steps.map(s => esc(s.tool.replace("_", " ") + (s.input.id ? ` ${s.input.id}` : "") + (s.input.query ? ` “${s.input.query}”` : s.input.name ? ` ${s.input.name}` : ""))).join(" · ")}</div>` : ""}
        ${mdToHtml(m.content, m.refs || [])}
-       ${(m.refs || []).length ? `<div class="refs"><ol>${m.refs.map(r => `<li id="ref-${r.id}">${esc((r.authors || "").split(",")[0])}${(r.authors || "").includes(",") ? " et al." : ""} (${r.year}). ${r.doi ? `<a href="${esc(r.doi)}" target="_blank" rel="noopener">${esc(r.title)}</a>` : esc(r.title)}${r.venue ? ". <i>" + esc(r.venue) + "</i>" : ""}</li>`).join("")}</ol></div>` : ""}</div>`).join("")
-    + (ask.busy ? `<div class="msg bot thinking">Searching CML papers…</div>` : "");
+       ${(m.refs || []).length ? `<div class="refs"><ol>${m.refs.map(r => { const au = (r.authors || "").split((r.authors || "").includes(";") ? ";" : ","), link = r.doi || r.url; return `<li id="ref-${r.id}">${esc(au[0].trim())}${au.length > 1 ? " et al." : ""} (${r.year}). ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(r.title)}</a>` : esc(r.title)}${r.venue ? ". <i>" + esc(r.venue) + "</i>" : ""}${r.kind === "thesis" && !/thesis/i.test(r.venue || "") ? " (PhD thesis)" : ""}${r.fulltext ? "" : ` <small>· abstract only</small>`}</li>`; }).join("")}</ol></div>` : ""}</div>`).join("")
+    + (ask.busy ? `<div class="msg bot thinking">Searching CML papers and theses…</div>` : "");
 }
 async function sendAsk(q) {
   q = (q || "").trim(); if (!q || ask.busy) return;

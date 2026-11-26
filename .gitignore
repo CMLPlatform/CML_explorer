@@ -10,6 +10,9 @@ data/pub_texts.json
 __pycache__/
 .DS_Store
 data/knowledge.db
+data/knowledge_public.db
+# full texts (fetch_fulltext.py, extract_fulltext.py): copyrighted, never commit or publish
+data/fulltext/
 
 # separate repo (CMLPlatform/senior_staff_dashboard); build_dashboard.py writes index.html into it
 cml-network-site/

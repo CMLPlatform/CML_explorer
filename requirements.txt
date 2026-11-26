@@ -1,6 +1,9 @@
-# scrape_staff.py and harvest_openalex.py
+# scrape_staff.py, harvest_openalex.py and fetch_fulltext.py
 requests>=2.31
 beautifulsoup4>=4.12
+# extract_fulltext.py: reads the PDFs (PyMuPDF is used instead when installed: faster, cleaner text)
+pypdf>=4.0
+# pymupdf>=1.24
 # only with LLM_PROVIDER=anthropic (local models need nothing extra)
 anthropic>=0.40
 # harmonize.py, build_*.py, serve.py: standard library only

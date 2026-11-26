@@ -1,7 +1,9 @@
 """CML research assistant: answers questions about CML research from data/knowledge.db, with citations.
 
-Answers cite papers by their OpenAlex id, e.g. [W4404281134]; ask() returns the answer plus the cited papers so a UI
-can number them. Citations that do not match a paper in the database are dropped.
+It searches the full text of papers and PhD theses where fetch_fulltext.py could download them, and the title and
+abstract of the others. Answers cite documents by id: the OpenAlex id, e.g. [W4404281134], or H + Leiden repository
+handle for documents only in the repository (mostly theses), e.g. [H3497379]. ask() returns the answer plus the cited
+documents so a UI can number them. Citations that do not match a document in the database are dropped.
 
 Two ways to use a language model (settings in .env, next to this file or one folder up):
 
@@ -28,8 +30,8 @@ Two modes (LLM_MODE):
 Usage:  python3 assistant.py "What is the state of the art on critical raw materials at CML?"
         python3 assistant.py --person rene-kleijn "What does he work on?"     (answers scoped to one person)
 
-Only titles, abstracts and metadata of published papers (OpenAlex, public) are sent to the model; with a local
-model nothing leaves the computer.
+What is sent to the model: the question and the search results (metadata, abstracts and passages of full texts that
+are openly available in the Leiden repository or elsewhere). With a local model nothing leaves the computer.
 """
 import json
 import os
@@ -104,7 +106,8 @@ def fts_query(text):
 def _cml_authors(db, pid):
     rows = db.execute("""SELECT pe.name, a.position, a.at_leiden FROM authorship a JOIN people pe ON pe.id = a.person_id
                          WHERE a.paper_id = ?""", (pid,)).fetchall()
-    return [f"{r['name']} ({r['position']} author)" for r in rows]
+    return [f"{r['name']} ({r['position']})" if r["position"] in ("supervisor", "co-supervisor", "listed")
+            else f"{r['name']} ({r['position']} author)" for r in rows]
 
 
 def _person_filter(args):
@@ -120,27 +123,83 @@ def _person_filter(args):
     return clauses, params
 
 
-def search_papers(db, query, from_year=None, to_year=None, department=None, theme=None, person_id=None, limit=12):
+def _window(text, words, size=650):
+    """The part of a passage around the first query word, about `size` characters."""
+    if len(text) <= size:
+        return text
+    low = text.lower()
+    hits = [low.find(w[:6]) for w in words if len(w) > 2 and low.find(w[:6]) >= 0]
+    at = min(hits) if hits else 0
+    a = max(0, at - size // 3)
+    a = text.rfind(". ", 0, a) + 2 if text.rfind(". ", 0, a) > 0 else a
+    return ("…" if a > 0 else "") + text[a:a + size].strip() + ("…" if a + size < len(text) else "")
+
+
+def _where(r):
+    bits = [f"p. {r['page']}" if r["page"] else "", r["section"] if r["kind"] == "full text" else "abstract"]
+    return ", ".join(b for b in bits if b)
+
+
+def search_papers(db, query, from_year=None, to_year=None, department=None, theme=None, person_id=None, kind=None,
+                  limit=10, passages_per_paper=2):
+    """Search passages (full texts and abstracts) and return the best documents with their best passages."""
     q = fts_query(query)
     if not q:
         return {"error": "query has no searchable words"}
+    words = [w for w in re.findall(r"[a-z0-9][a-z0-9\-]*", query.lower()) if w not in STOP and len(w) > 1]
     pc, pp = _person_filter({"department": department, "theme": theme, "person_id": person_id})
-    where, params = ["papers_fts MATCH ?"], [q]
+    where, params = ["passages_fts MATCH ?"], [q]
     if from_year:
         where.append("p.year >= ?"); params.append(int(from_year))
     if to_year:
         where.append("p.year <= ?"); params.append(int(to_year))
+    if kind in ("paper", "thesis"):
+        where.append("p.kind = ?"); params.append(kind)
     if pc:
         where.append(f"p.id IN (SELECT a.paper_id FROM authorship a JOIN people pe ON pe.id = a.person_id WHERE {' AND '.join(pc)})")
         params += pp
-    rows = db.execute(f"""SELECT p.*, bm25(papers_fts, 0, 10.0, 3.0, 5.0, 2.0) AS score FROM papers_fts f
-                          JOIN papers p ON p.id = f.id WHERE {' AND '.join(where)} ORDER BY score LIMIT ?""",
-                      params + [min(int(limit), 30)]).fetchall()
-    return {"query": query, "results": [{
-        "id": r["id"], "title": r["title"], "year": r["year"], "venue": r["venue"], "cited_by": r["cited_by"],
-        "cml_authors": _cml_authors(db, r["id"]), "all_authors": r["authors"],
-        "abstract": (r["abstract"][:700] + "…") if len(r["abstract"]) > 700 else (r["abstract"] or "(no abstract)"),
-        "keywords": r["keywords"]} for r in rows]}
+    rows = db.execute(f"""SELECT s.paper_id, s.kind, s.section, s.page, s.text, bm25(passages_fts, 0.5, 1.0) AS score
+                          FROM passages_fts f JOIN passages s ON s.id = f.rowid JOIN papers p ON p.id = s.paper_id
+                          WHERE {' AND '.join(where)} ORDER BY score LIMIT 400""", params).fetchall()
+    best = {}
+    for r in rows:   # most relevant first; keep a few passages per document
+        e = best.setdefault(r["paper_id"], {"score": 0.0, "hits": []})
+        if len(e["hits"]) < passages_per_paper:
+            e["score"] += -r["score"] * (1.0 if not e["hits"] else 0.35)
+            e["hits"].append(r)
+    ranked = sorted(best.items(), key=lambda kv: -kv[1]["score"])[:min(int(limit), 25)]
+    out = []
+    for pid, e in ranked:
+        p = db.execute("SELECT * FROM papers WHERE id = ?", (pid,)).fetchone()
+        out.append({"id": pid, "kind": p["kind"], "title": p["title"], "year": p["year"], "venue": p["venue"],
+                    "cited_by": p["cited_by"], "cml_authors": _cml_authors(db, pid), "all_authors": p["authors"],
+                    "text_available": "full text" if p["fulltext"] else "title and abstract only",
+                    "abstract": (p["abstract"][:400] + "…") if len(p["abstract"] or "") > 400 else (p["abstract"] or "(no abstract)"),
+                    "evidence": [{"where": _where(h), "text": _window(h["text"], words)} for h in e["hits"]]})
+    return {"query": query, "results": out}
+
+
+def read_paper(db, id, query=None, limit=6):
+    """Passages of one document: those matching `query`, or the abstract, introduction and conclusions."""
+    p = db.execute("SELECT * FROM papers WHERE id = ?", (id,)).fetchone()
+    if not p:
+        return {"error": f"no document with id {id}"}
+    rows = []
+    q = fts_query(query) if query else None
+    if q:
+        rows = db.execute("""SELECT s.* FROM passages_fts f JOIN passages s ON s.id = f.rowid
+                             WHERE passages_fts MATCH ? AND s.paper_id = ? ORDER BY bm25(passages_fts, 0.5, 1.0) LIMIT ?""",
+                          (q, id, min(int(limit), 12))).fetchall()
+    if not rows:
+        allp = db.execute("SELECT * FROM passages WHERE paper_id = ? ORDER BY n", (id,)).fetchall()
+        concl = [r for r in allp if re.search(r"conclu|discussion|summary|synthesis|outlook", r["section"] or "", re.I)]
+        pick = allp[:3] + concl[-3:]
+        rows = list({r["id"]: r for r in pick}.values())[:min(int(limit), 12)]
+    return {"id": id, "kind": p["kind"], "title": p["title"], "year": p["year"], "venue": p["venue"],
+            "cml_authors": _cml_authors(db, id), "all_authors": p["authors"], "url": p["url"],
+            "text_available": "full text" if p["fulltext"] else "title and abstract only" + (
+                f" ({p['fulltext_note']})" if p["fulltext_note"] else ""),
+            "passages": [{"where": _where(r), "text": r["text"][:2200]} for r in rows]}
 
 
 def find_experts(db, query, department=None, position=None, theme=None, limit=10):
@@ -156,7 +215,7 @@ def find_experts(db, query, department=None, position=None, theme=None, limit=10
         recency = 1.0 + max(0, (h["year"] or 2010) - 2015) * 0.05
         for a in db.execute(f"""SELECT pe.*, a.position AS apos FROM authorship a JOIN people pe ON pe.id = a.person_id
                                 WHERE a.paper_id = ? {('AND ' + ' AND '.join(pc)) if pc else ''}""", [h["id"]] + pp):
-            role = 1.3 if a["apos"] in ("first", "last") else 1.0
+            role = 1.3 if a["apos"] in ("first", "last", "supervisor") else 1.0
             e = people.setdefault(a["id"], {"row": a, "score": 0.0, "papers": []})
             e["score"] += h["s"] * recency * role
             e["papers"].append((h["year"], h["title"], h["id"]))
@@ -213,13 +272,17 @@ def get_person(db, name):
                            WHERE a.person_id = ? ORDER BY p.year DESC, p.cited_by DESC LIMIT 10""", (pid,)).fetchall()
     cited = db.execute("""SELECT p.id, p.year, p.title, p.cited_by FROM authorship a JOIN papers p ON p.id = a.paper_id
                           WHERE a.person_id = ? ORDER BY p.cited_by DESC LIMIT 5""", (pid,)).fetchall()
+    theses = db.execute("""SELECT p.id, p.year, p.title, p.authors, a.position FROM authorship a JOIN papers p ON p.id = a.paper_id
+                           WHERE a.person_id = ? AND p.kind = 'thesis' ORDER BY p.year DESC LIMIT 12""", (pid,)).fetchall()
     return {"person_id": pid, "name": r["name"], "position": r["rank"], "department": r["department"],
             "cml_themes": r["cml_themes"], "topic_tags": r["tags"], "profile_keywords": r["keywords"],
             "bio": (r["summary"] or "")[:1500], "profile_url": r["profile_url"],
             "papers_counted": r["n_papers"], "papers_written_at_leiden": r["n_cml_papers"],
             "frequent_cml_coauthors": [f"{c['name']} ({c['n']})" for c in co],
             "frequent_external_partners": [f"{p['institution']}, {p['country']} ({p['n']})" for p in partners],
-            "recent_papers": [dict(p) for p in papers], "most_cited_papers": [dict(p) for p in cited]}
+            "recent_papers": [dict(p) for p in papers], "most_cited_papers": [dict(p) for p in cited],
+            "phd_theses": [{"id": t["id"], "year": t["year"], "title": t["title"], "phd_candidate": t["authors"],
+                            "role": "own thesis" if t["position"] in ("first", "listed") else t["position"]} for t in theses]}
 
 
 def get_papers(db, ids):
@@ -258,17 +321,27 @@ def collaborations(db, country=None, institution=None, person_id=None, departmen
 
 TOOLS = [
     {"name": "search_papers",
-     "description": "Full-text search (title, abstract, keywords) over papers by current CML researchers since 2010. "
-                    "Returns papers with year, venue, CML authors and abstract. Search several times with different "
-                    "wordings or narrower terms when the first results are thin.",
+     "description": "Search the documents of current CML researchers: papers (since 2010, plus older items on their "
+                    "staff pages) and CML PhD theses. Searches the full text where it is available, otherwise title "
+                    "and abstract. Returns the best documents with the passages that match (with page and section). "
+                    "Search several times with different wordings or narrower terms when the first results are thin.",
      "input_schema": {"type": "object", "properties": {
          "query": {"type": "string", "description": "topic words, e.g. 'critical raw materials recycling'"},
          "from_year": {"type": "integer"}, "to_year": {"type": "integer"},
          "department": {"type": "string", "enum": ["Industrial ecology", "Environmental biology"]},
          "theme": {"type": "string", "enum": ["Biodiversity", "Future food", "Resources", "Urban", "Water"]},
          "person_id": {"type": "string", "description": "limit to one person's papers"},
-         "limit": {"type": "integer", "description": "max results, default 12, max 30"}},
+         "kind": {"type": "string", "enum": ["paper", "thesis"], "description": "only papers or only PhD theses"},
+         "limit": {"type": "integer", "description": "max documents, default 10, max 25"}},
          "required": ["query"]}},
+    {"name": "read_paper",
+     "description": "Read more of one document (paper or thesis) by id: the passages that match a query, or without "
+                    "a query its abstract, introduction and conclusions. Use it to check details, methods or numbers "
+                    "before stating them.",
+     "input_schema": {"type": "object", "properties": {
+         "id": {"type": "string", "description": "document id, e.g. W4404281134 or H3497379"},
+         "query": {"type": "string", "description": "what to look for in this document"},
+         "limit": {"type": "integer", "description": "max passages, default 6"}}, "required": ["id"]}},
     {"name": "find_experts",
      "description": "Rank CML researchers by how much and how recently they publish on a topic (and whether their "
                     "profile mentions it). Use for 'who works on / who leads / who should I talk to'.",
@@ -280,10 +353,10 @@ TOOLS = [
          "limit": {"type": "integer"}}, "required": ["query"]}},
     {"name": "get_person",
      "description": "Profile of one CML researcher: position, department, themes, keywords, bio, CML co-authors, "
-                    "external partners, recent and most-cited papers. Accepts a name or person_id.",
+                    "external partners, recent and most-cited papers, PhD theses written or supervised. Accepts a name or person_id.",
      "input_schema": {"type": "object", "properties": {"name": {"type": "string"}}, "required": ["name"]}},
     {"name": "get_papers",
-     "description": "Full records (complete abstract, all authors, DOI) for up to 10 paper ids.",
+     "description": "Full records (complete abstract, all authors, DOI or repository link) for up to 10 document ids.",
      "input_schema": {"type": "object", "properties": {"ids": {"type": "array", "items": {"type": "string"}}}, "required": ["ids"]}},
     {"name": "collaborations",
      "description": "External partner institutions and countries of CML, optionally for one country (ISO code, e.g. 'DE'), "
@@ -294,23 +367,27 @@ TOOLS = [
          "theme": {"type": "string", "enum": ["Biodiversity", "Future food", "Resources", "Urban", "Water"]},
          "limit": {"type": "integer"}}}},
 ]
-TOOL_FUNCS = {"search_papers": search_papers, "find_experts": find_experts, "get_person": get_person,
-              "get_papers": get_papers, "collaborations": collaborations}
+TOOL_FUNCS = {"search_papers": search_papers, "read_paper": read_paper, "find_experts": find_experts,
+              "get_person": get_person, "get_papers": get_papers, "collaborations": collaborations}
 
 SYSTEM = """You are the research assistant of the Institute of Environmental Sciences (CML), Leiden University. You help
 colleagues find out what CML works on, who works on it, and with whom, using only the institute's publication database
-(papers by current CML staff since 2010: titles, abstracts, keywords, authors; from OpenAlex) and staff profiles.
+(papers by current CML staff, from OpenAlex and their staff pages; CML PhD theses; the full text where it could be
+downloaded, otherwise title and abstract) and staff profiles.
 
 How to work:
 - Always look things up with the tools before answering; search more than once when a question has several parts or
   the first results are thin. Do not answer from general knowledge as if it were CML's work.
-- Cite every claim about a paper with its id in square brackets, e.g. [W4404281134]. Only cite ids returned by the tools.
+- Cite every claim about a document with its id in square brackets, e.g. [W4404281134] or [H3497379]. Only cite ids
+  returned by the tools. When a claim comes from a full-text passage you may add its page, e.g. [W4404281134] (p. 7).
+- Prefer the evidence passages over abstracts for methods, numbers and findings; use read_paper to check details.
 - Name the CML researchers behind the work and their role (first/last author, position, department). Distinguish who
   leads a line of work (senior, last author, many papers) from who contributes.
 - "State of the art" means the state of CML's own work unless the user asks about the wider field; if they do, say
   clearly which parts come from CML papers and which from your general knowledge.
-- Be clear about limits: you see abstracts, not full texts; recent papers may be missing; people who joined recently or
-  have no ORCID may be under-represented.
+- Be clear about limits: some documents are searchable by title and abstract only (the results say which); recent
+  papers may be missing; people who joined recently or have no ORCID may be under-represented.
+- PhD theses: name the PhD candidate and the CML supervisors.
 - Answer in the language of the user's last question (usually English). Be concise: a short overview, then the specifics. Use short paragraphs or a few bullets.
 - Format: simple Markdown only (### headings, **bold**, bullet lists). No tables, no HTML tags such as <br>."""
 
@@ -476,16 +553,19 @@ def _agent_openai(db, messages, person_id, on_step):
 # ---------------------------------------------------------------- retrieve mode
 
 SYSTEM_RETRIEVE = """You are the research assistant of the Institute of Environmental Sciences (CML), Leiden University.
-Answer the question using ONLY the search results given with it: papers by current CML staff since 2010 (titles,
-abstracts, CML authors), ranked CML experts, people profiles and collaboration counts.
+Answer the question using ONLY the search results given with it: papers and PhD theses by current CML staff (with
+passages from the full text where available, otherwise the abstract), ranked CML experts, people profiles and
+collaboration counts.
 
 Rules:
-- Cite every claim about a paper with its id in square brackets exactly as given, e.g. [W4404281134]. One id per bracket.
-  Never invent ids, papers, people or numbers.
+- Cite every claim about a document with its id in square brackets exactly as given, e.g. [W4404281134] or [H3497379].
+  One id per bracket. You may add the page of a passage after it, e.g. [W4404281134] (p. 7). Never invent ids, papers,
+  people or numbers.
 - Name the CML researchers behind the work. Say who leads a line of work (many papers, last or first author, senior
   position) and who contributes.
 - If the results do not answer the question, say so plainly and suggest a narrower or different question.
-- You only see abstracts. Do not present general knowledge as CML's work.
+- Base findings, methods and numbers on the passages shown. Do not present general knowledge as CML's work.
+- For PhD theses, name the PhD candidate and the CML supervisors.
 - Format: simple Markdown only (### headings, **bold**, bullet lists). No tables, no HTML tags such as <br>.
 - Be concise: a two-sentence overview, then the specifics in a few short bullets. Answer in the language of the user's last question (usually English)."""
 
@@ -522,11 +602,19 @@ def _brief(tool, out, abstract_chars=450):
     if out.get("error"):
         return f"## {tool}: {out['error']}"
     if tool == "search_papers":
-        lines = [f"## Papers matching \"{out['query']}\""]
+        lines = [f"## Documents matching \"{out['query']}\""]
         for r in out["results"]:
-            ab = r["abstract"][:abstract_chars] + ("…" if len(r["abstract"]) > abstract_chars else "")
-            lines.append(f"[{r['id']}] ({r['year']}) {r['title']}. {r['venue'] or ''}\n  CML authors: {'; '.join(r['cml_authors'])}\n  Abstract: {ab}")
-        return "\n".join(lines if out["results"] else lines + ["(no matching papers)"])
+            kind = "PhD thesis. " if r["kind"] == "thesis" else ""
+            ev = "\n".join(f"  Passage ({e['where']}): {e['text'][:abstract_chars + 150]}" for e in r["evidence"])
+            authors = "; ".join(r["cml_authors"]) or "none current" + (f" (thesis by {r['all_authors']})" if r["kind"] == "thesis" else "")
+            lines.append(f"[{r['id']}] ({r['year']}) {kind}{r['title']}. {r['venue'] or ''} [{r['text_available']}]\n"
+                         f"  CML people: {authors}\n{ev}")
+        return "\n".join(lines if out["results"] else lines + ["(no matching documents)"])
+    if tool == "read_paper":
+        if out.get("error"):
+            return f"## read_paper: {out['error']}"
+        ps = "\n".join(f"  ({p['where']}): {p['text'][:1200]}" for p in out["passages"])
+        return f"## [{out['id']}] {out['title']} ({out['year']}) [{out['text_available']}]\n{ps}"
     if tool == "find_experts":
         lines = [f"## CML researchers ranked for \"{out['query']}\""]
         for e in out["experts"]:
@@ -539,11 +627,12 @@ def _brief(tool, out, abstract_chars=450):
             return "## Several people match: " + ", ".join(f"{a['name']} ({a['position']})" for a in out["ambiguous"])
         rec = "; ".join(f"[{p['id']}] {p['title']} ({p['year']})" for p in out["recent_papers"][:6])
         cit = "; ".join(f"[{p['id']}] {p['title']} ({p['year']}, {p['cited_by']} citations)" for p in out["most_cited_papers"][:3])
+        th = "; ".join(f"[{t['id']}] {t['title']} ({t['year']}; {t['phd_candidate']}; {t['role']})" for t in out.get("phd_theses", [])[:6])
         return (f"## Profile: {out['name']}, {out['position']}, {out['department']}\n"
                 f"Themes: {out['cml_themes']}. Topics: {out['topic_tags']}. Keywords: {out['profile_keywords']}\n"
                 f"Bio: {out['bio'][:700]}\nPapers: {out['papers_counted']} ({out['papers_written_at_leiden']} at Leiden). "
                 f"CML co-authors: {', '.join(out['frequent_cml_coauthors'][:6])}. External partners: {', '.join(out['frequent_external_partners'][:5])}\n"
-                f"Recent papers: {rec}\nMost cited: {cit}")
+                f"Recent papers: {rec}\nMost cited: {cit}" + (f"\nPhD theses: {th}" if th else ""))
     if tool == "collaborations":
         return ("## Collaborations (" + out["note"] + ")\nInstitutions: " + "; ".join(out["institutions"][:10])
                 + "\nCountries: " + "; ".join(out["countries"][:10]) + "\nCML people involved: " + "; ".join(out["cml_people"][:8]))
@@ -574,7 +663,7 @@ def gather(db, messages, person_id=None, on_step=None):
     if topical and not person_id:
         run("find_experts", query=query, limit=8)
     if topical:
-        run("search_papers", query=query, limit=10)
+        run("search_papers", query=query, limit=8)
     return "\n\n".join(parts), steps
 
 
@@ -597,9 +686,11 @@ def _retrieve(db, messages, person_id, client, on_step):
 
 def _clean_citations(answer):
     """Normalise the citation styles models produce: [W1, W2] / (W1) / [W1; W2] / 【W1】 (gpt-oss) -> [W1][W2]."""
-    answer = re.sub(r"【([^】]*)】", lambda m: "".join(f"[{w}]" for w in re.findall(r"W\d+", m.group(1))) or m.group(0), answer)
-    answer = re.sub(r"\[((?:W\d+)(?:\s*[,;]\s*W\d+)+)\]", lambda m: "".join(f"[{w}]" for w in re.findall(r"W\d+", m.group(1))), answer)
-    return re.sub(r"\((W\d+)\)", r"[\1]", answer)
+    ids = r"[WH]\d+"
+    answer = re.sub(r"【([^】]*)】", lambda m: "".join(f"[{w}]" for w in re.findall(ids, m.group(1))) or m.group(0), answer)
+    answer = re.sub(rf"\[((?:{ids})(?:\s*[,;]\s*{ids})+)\]", lambda m: "".join(f"[{w}]" for w in re.findall(ids, m.group(1))), answer)
+    answer = re.sub(rf"\[({ids}),\s*(p+\.\s*[\d\-–]+)\]", r"[\1] (\2)", answer)   # [W1, p. 7] -> [W1] (p. 7)
+    return re.sub(rf"\(({ids})\)", r"[\1]", answer)
 
 
 def ask(messages, person_id=None, db=None, client=None, on_step=None):
@@ -614,8 +705,8 @@ def ask(messages, person_id=None, db=None, client=None, on_step=None):
         answer, steps = _agent_openai(db, messages, person_id, on_step)
     answer = _clean_citations(answer or "") or "I could not finish the search. Try a narrower question."
     refs = []
-    for wid in dict.fromkeys(re.findall(r"\[(W\d+)\]", answer)):
-        r = db.execute("SELECT id, title, year, venue, doi, authors FROM papers WHERE id = ?", (wid,)).fetchone()
+    for wid in dict.fromkeys(re.findall(r"\[([WH]\d+)\]", answer)):
+        r = db.execute("SELECT id, title, year, venue, doi, url, kind, authors, fulltext FROM papers WHERE id = ?", (wid,)).fetchone()
         if r:
             refs.append(dict(r))
         else:   # an id the model made up: drop the citation rather than show a broken reference
@@ -642,6 +733,13 @@ def status():
             info.update(ready=False, problem=f"local model server at {BASE_URL} not reachable or no model loaded ({type(e).__name__})")
     if not info["db"]:
         info.update(ready=False, problem="data/knowledge.db missing: run build_index.py")
+    else:
+        try:
+            with sqlite3.connect(DB) as c:
+                n, full, th = c.execute("SELECT count(*), coalesce(sum(fulltext), 0), coalesce(sum(kind = 'thesis'), 0) FROM papers").fetchone()
+            info["coverage"] = {"documents": n, "full_text": full, "theses": th}
+        except sqlite3.Error:   # a database from an older build_index.py
+            info["coverage"] = None
     return info
 
 
@@ -661,7 +759,7 @@ def main():
         text = text.replace(f"[{r['id']}]", f"[{n}]")
     print("\n" + text + "\n")
     for n, r in enumerate(out["references"], 1):
-        print(f"[{n}] {r['authors'].split(',')[0]} et al. ({r['year']}). {r['title']}. {r['venue'] or ''} {r['doi'] or ''}")
+        print(f"[{n}] {re.split(r'[,;]', r['authors'] or '?')[0]} et al. ({r['year']}). {r['title']}. {r['venue'] or ''} {r['doi'] or r['url'] or ''}")
 
 
 if __name__ == "__main__":

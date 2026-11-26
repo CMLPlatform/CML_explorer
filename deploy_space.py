@@ -10,13 +10,16 @@ Usage
 
 What it does
     1. Makes the Space (Docker, public) if it does not exist.
-    2. Uploads space/README.md, space/Dockerfile, serve.py, assistant.py, dashboard.html, data/knowledge.db.
+    2. Uploads space/README.md, space/Dockerfile, serve.py, assistant.py, dashboard.html, and data/knowledge_public.db
+       as data/knowledge.db (the database without full texts that are not openly licensed; see build_index.py).
     3. Copies the model settings from .env to the Space: LLM_PROVIDER, LLM_MODEL, LLM_FALLBACK_MODEL, LLM_MODE, LLM_BASE_URL as
        variables, and the API keys (MISTRAL_API_KEY, HF_TOKEN, ANTHROPIC_API_KEY, LLM_API_KEY) as secrets.
        --no-secrets skips this step (then set them by hand in the Space settings).
 
 The Space must be public, because visitors' browsers call it. Everyone can then download the uploaded files,
-including data/knowledge.db (public OpenAlex metadata and public staff profiles). The API keys stay secret.
+including the database: public OpenAlex metadata, public staff profiles, abstracts, and full texts only of documents
+under an open licence (Creative Commons). Full texts shared under the Taverne amendment, theses and other copies that
+may be read but not redistributed stay on your computer (data/knowledge.db). The API keys stay secret.
 """
 import argparse
 import os
@@ -34,7 +37,7 @@ FILES = {   # path in the Space -> local file
     "serve.py": HERE / "serve.py",
     "assistant.py": HERE / "assistant.py",
     "dashboard.html": HERE / "dashboard.html",
-    "data/knowledge.db": HERE / "data" / "knowledge.db",
+    "data/knowledge.db": HERE / "data" / "knowledge_public.db",   # never the full database: the Space is public
 }
 VARIABLES = ("LLM_PROVIDER", "LLM_MODEL", "LLM_FALLBACK_MODEL", "LLM_MODE", "LLM_BASE_URL")
 SECRETS = ("MISTRAL_API_KEY", "HF_TOKEN", "ANTHROPIC_API_KEY", "LLM_API_KEY")

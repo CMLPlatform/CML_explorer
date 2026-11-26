@@ -15,7 +15,7 @@ Four views, chosen at the top:
 | **Themes map** | People as dots, grouped by **CML theme** (Biodiversity, Future food, Resources, Urban, Water), **field cluster** or **method cluster**. **Lines** show either shared topics or **co-authorship** (papers written together at Leiden). Click a person for their card: themes, keywords, bio, projects, and publications (paper counts, CML co-authors, external partners, recent papers). |
 | **External partners** | A world map and tables of the institutions and countries CML publishes with, counted over joint papers written at Leiden. Click a country or institution to see which CML people work with it. |
 | **Find expertise** | Type a topic (for example "critical raw materials") to rank people by how often it appears in their profile keywords, paper keywords, paper titles and bio. |
-| **Ask** | Chat with a research assistant that searches CML's papers and answers with numbered citations, naming the people behind the work. From a person's card, **Ask about their work** limits the conversation to that person. Needs `serve.py` (below). |
+| **Ask** | Chat with a research assistant that searches CML's papers and PhD theses (the full text where it could be downloaded, otherwise title and abstract) and answers with numbered citations, naming the people behind the work. From a person's card, **Ask about their work** limits the conversation to that person. Needs `serve.py` (below). |
 
 The filters on the left (search, CML theme, department, position, harmonized tags, original keywords) apply to all views. The URL hash stores the current view, so **Copy link** shares it.
 
@@ -27,7 +27,9 @@ harvest_openalex.py  -> data/people.csv, works.jsonl, ...   OpenAlex publication
 build_network.py     -> data/network.json, pub_texts.json   co-authorship, partners, papers per person
 harmonize.py                                        keyword canonicalisation + theme assignment (used by the build)
 build_dashboard.py   -> dashboard.html, index.html, tag_report.md, data/people.json (+ cml-network-site/index.html if present)
-build_index.py       -> data/knowledge.db           searchable paper + people database for the assistant
+fetch_fulltext.py    -> data/fulltext/              legally available full texts of papers and CML PhD theses, and a record of the rest
+extract_fulltext.py  -> data/fulltext/text/         the text of those PDFs, page by page
+build_index.py       -> data/knowledge.db           searchable database for the assistant (+ knowledge_public.db for the Space)
 assistant.py, serve.py                              the assistant and a local server for dashboard + assistant
 ```
 
@@ -39,10 +41,12 @@ assistant.py, serve.py                              the assistant and a local se
 - **cml-network-site/**: an optional local clone of a separate repository (CMLPlatform/senior_staff_dashboard). This repository does not track it (see `.gitignore`). `build_dashboard.py` updates its `index.html` only when the folder exists.
 - **[world_paths.json](world_paths.json)**: country outlines for the partner map, pre-projected (Natural Earth projection) from Natural Earth 1:110m data (public domain).
 
-- **[build_index.py](build_index.py)**: SQLite database with people, papers (title, abstract, keywords, topics), authorships and partners, plus full-text (BM25) indexes.
-- **[assistant.py](assistant.py)**: answers questions from that database with numbered citations, and drops citations it cannot match to a real paper. Two modes: **retrieve** (the code runs the searches: experts, papers, people and countries named in the question; the model only writes the answer; reliable with small models) and **agent** (the model chooses its own searches with five tools; better for complex questions, needs a model that is good at tool calling). Try it from the terminal: `python3 assistant.py "Who works on pollinators?"`.
+- **[fetch_fulltext.py](fetch_fulltext.py)**: reads each researcher's Publications tab on the university site, which links every item to the Leiden repository, and the repository's list of all Leiden PhD theses (kept: theses granted by CML, or supervised by current senior CML staff at the Faculty of Science, plus the "Former PhD candidates" on staff pages). It downloads only files that are openly available: from the Leiden repository (including author versions deposited under the Taverne amendment), and from open copies that OpenAlex lists (PubMed Central, other repositories, open-access publishers). Restricted, embargoed and paywalled files are not downloaded. `data/fulltext/missing.csv` lists every document without full text with the reason and the URLs tried; `data/fulltext/report.md` gives totals and coverage per researcher. `--retry` tries failed downloads and passed embargoes again. Resumes after interruptions.
+- **[extract_fulltext.py](extract_fulltext.py)**: reads the PDFs (pypdf, or PyMuPDF when installed), removes running headers, footers and page numbers, and flags scanned PDFs without a text layer. It also cuts the text into ~300-word passages with section and page, leaving out reference lists (used by `build_index.py`).
+- **[build_index.py](build_index.py)**: SQLite database with people, papers and theses (title, abstract, keywords, topics), authorships (including thesis supervisors), partners, and the passages the assistant searches: title and abstract for every document, plus full-text passages where available, all with full-text (BM25) indexes. It also writes `data/knowledge_public.db`, which keeps full text only of documents under an open licence (Creative Commons): that is the one `deploy_space.py` publishes.
+- **[assistant.py](assistant.py)**: answers questions from that database with numbered citations (papers by OpenAlex id, e.g. `[W4404281134]`; documents only in the Leiden repository, mostly theses, by H + handle, e.g. `[H3497379]`), and drops citations it cannot match to a real document. Search results show the matching passages with page and section, and say when only the abstract is available. Two modes: **retrieve** (the code runs the searches: experts, papers, people and countries named in the question; the model only writes the answer; reliable with small models) and **agent** (the model chooses its own searches with six tools, including `read_paper` to read further in one document; better for complex questions, needs a model that is good at tool calling). Try it from the terminal: `python3 assistant.py "Who works on pollinators?"`.
 - **[serve.py](serve.py)**: serves `dashboard.html` and the assistant at http://localhost:8765 (this computer only; `--host 0.0.0.0` shares it on the network, agree hosting with IT first). Online, it also accepts calls from the pages in `ALLOWED_ORIGINS` and limits questions per visitor per hour (`HOURLY_LIMIT`) and per day in total (`DAILY_LIMIT`).
-- **[deploy_space.py](deploy_space.py)**: publishes the assistant as a Hugging Face Space (Docker, files in [space/](space/)). It uploads `serve.py`, `assistant.py`, `dashboard.html` and `data/knowledge.db`, and copies the model settings and API key from `.env` to the Space. `ASSISTANT_URL` in `build_dashboard.py` tells the online dashboard where the Space is. Run it again after `build_index.py` to update the Space.
+- **[deploy_space.py](deploy_space.py)**: publishes the assistant as a Hugging Face Space (Docker, files in [space/](space/)). It uploads `serve.py`, `assistant.py`, `dashboard.html` and `data/knowledge_public.db` (as `data/knowledge.db`; the Space is public, so it never gets full texts that may not be redistributed), and copies the model settings and API key from `.env` to the Space. `ASSISTANT_URL` in `build_dashboard.py` tells the online dashboard where the Space is. Run it again after `build_index.py` to update the Space.
 
 ### Choosing the language model
 
@@ -52,14 +56,14 @@ Settings go in `.env` (next to the scripts or one folder up).
 |---|---|---|
 | Settings | `LLM_PROVIDER=local`<br>`LLM_BASE_URL=http://localhost:1234/v1` (LM Studio; Ollama: `http://localhost:11434/v1`)<br>`LLM_MODEL=` name as listed by the server (empty = first loaded model) | `LLM_PROVIDER=anthropic`<br>`ANTHROPIC_API_KEY=...`<br>`LLM_MODEL=claude-sonnet-5-5` (default) |
 | Default mode | retrieve | agent |
-| Data | stays on the computer | paper abstracts and metadata (public) go to the API |
+| Data | stays on the computer | the question and the passages found (abstracts, metadata, passages of open full texts) go to the API |
 | Trade-off | free and private; weaker at long syntheses | stronger answers; API costs |
 
 **Mistral API**: `LLM_PROVIDER=mistral`, `MISTRAL_API_KEY=...`, optionally `LLM_MODEL=mistral-medium-latest` (default; `mistral-small-latest` is cheaper, `mistral-large-latest` stronger). Default mode: agent.
 
 **Hugging Face Inference Providers**: `LLM_PROVIDER=hf`, `HF_TOKEN=...` (a fine-grained token with the permission "Make calls to Inference Providers"), optionally `LLM_MODEL=openai/gpt-oss-120b:nebius` (default) and `LLM_FALLBACK_MODEL=openai/gpt-oss-120b:ovhcloud`. The suffix after `:` chooses the provider. Nebius (EU company) is fast. OVHcloud (servers in France) is slower; the assistant uses the fallback model only when the first model fails. Costs come from the Hugging Face account's monthly credit. Default mode: agent.
 
-`LLM_MODE=retrieve` or `LLM_MODE=agent` overrides the default. For local models, set the context length to at least 8192 tokens in LM Studio or Ollama; one question sends about 2,000-3,000 tokens of search results. Any OpenAI-compatible service works with `LLM_BASE_URL` and `LLM_API_KEY`, for example a model hosted by the university.
+`LLM_MODE=retrieve` or `LLM_MODE=agent` overrides the default. For local models, set the context length to at least 8192 tokens in LM Studio or Ollama; one question sends about 3,000-4,000 tokens of search results. Any OpenAI-compatible service works with `LLM_BASE_URL` and `LLM_API_KEY`, for example a model hosted by the university.
 
 ### Rebuild
 
@@ -69,7 +73,9 @@ python3 scrape_staff.py         # ~5 min; refresh profiles
 python3 harvest_openalex.py     # ~20-30 min first time; resumes if interrupted
 python3 build_network.py        # seconds
 python3 build_dashboard.py      # seconds; add --strict to stop on unmapped keywords
-python3 build_index.py          # seconds; the assistant's database
+python3 fetch_fulltext.py       # first time a few hours (polite pauses); resumes; later runs only fetch what is new
+python3 extract_fulltext.py     # ~10-30 min first time; only new PDFs afterwards
+python3 build_index.py          # a minute or two; the assistant's database
 python3 serve.py                # dashboard + assistant at http://localhost:8765 (start LM Studio / Ollama first)
 ```
 
@@ -84,6 +90,8 @@ After you edit `harmonize.py` or the template, run `build_dashboard.py` again (a
 - **Wrong publication match**: add the person's ORCID to their university profile and rerun the harvest; `data/match_review.csv` explains each flagged match.
 
 ## Data and licence
+
+**Full texts** (`data/fulltext/`, not in git): only openly available copies are downloaded, for internal search. They stay copyrighted by their publishers or authors: do not commit, share or publish them. Openly licensed full texts (Creative Commons) are the only ones that may go into the public Space (`data/knowledge_public.db`). Full texts reach a language model only as short passages for answering a question; with an external API (Mistral, Claude, Hugging Face) check with ICT that the university's agreement with that provider covers this; with a local model nothing leaves the computer.
 
 The code in this repository is released under the [MIT License](LICENSE).
 
