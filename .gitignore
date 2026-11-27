@@ -1,5 +1,12 @@
 # secrets
 .env
+
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
 # large or regenerable harvest files (rebuild with harvest_openalex.py / build_network.py)
 data/cache/
 data/works.jsonl
@@ -7,12 +14,16 @@ data/collaborations.csv
 data/authorships.csv
 data/harvest.log
 data/pub_texts.json
-__pycache__/
-.DS_Store
+
+# assistant databases (build_index.py); knowledge.db holds copyrighted full texts
 data/knowledge.db
 data/knowledge_public.db
+
 # full texts (fetch_fulltext.py, extract_fulltext.py): copyrighted, never commit or publish
 data/fulltext/
 
 # separate repo (CMLPlatform/senior_staff_dashboard); build_dashboard.py writes index.html into it
 cml-network-site/
+
+# personal scratch notes
+com.py

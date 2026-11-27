@@ -29,8 +29,8 @@ MIN_CHARS_PER_PAGE = 300 # less than this on average: no usable text layer (scan
 # ---------------------------------------------------------------- PDF -> page texts
 
 def _pages_pymupdf(path):
-    import fitz
-    with fitz.open(path) as doc:
+    import pymupdf
+    with pymupdf.open(path) as doc:
         return [page.get_text("text", sort=True) for page in doc]
 
 
@@ -49,7 +49,7 @@ def _pages_pypdf(path):
 
 
 try:
-    import fitz  # noqa: F401
+    import pymupdf  # noqa: F401
     ENGINE = "pymupdf"
     read_pages = _pages_pymupdf
 except ImportError:
@@ -193,6 +193,9 @@ def passages(text_rec):
 
     def flush(keep_tail=True):
         if not st["buf"]:
+            return
+        if st["start"] is None:   # only the overlap tail of the last passage: no new text, so drop it
+            st.update(buf=[], words=0)
             return
         body = " ".join(st["buf"]).strip()
         if len(body.split()) >= 25 and not _is_reference_text(body):
