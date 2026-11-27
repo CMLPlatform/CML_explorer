@@ -30,7 +30,7 @@ from pathlib import Path
 import assistant   # reads .env into os.environ
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_SPACE = "CMLPlatform/cml-assistant"
+DEFAULT_SPACE = "FDonati/cml-assistant"
 FILES = {   # path in the Space -> local file
     "README.md": HERE / "space" / "README.md",
     "Dockerfile": HERE / "space" / "Dockerfile",
@@ -44,7 +44,7 @@ SECRETS = ("MISTRAL_API_KEY", "HF_TOKEN", "ANTHROPIC_API_KEY", "LLM_API_KEY")
 
 
 def space_url(repo_id):
-    """The address where the Space answers, e.g. CMLPlatform/cml-assistant -> https://cmlplatform-cml-assistant.hf.space"""
+    """The address where the Space answers, e.g. FDonati/cml-assistant -> https://fdonati-cml-assistant.hf.space"""
     return "https://" + re.sub(r"[^a-z0-9]+", "-", repo_id.lower()).strip("-") + ".hf.space"
 
 
