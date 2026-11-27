@@ -1,6 +1,6 @@
 """Scrape every CML staff profile (all roles, incl. PhD candidates and postdocs).
 
-Replaces cells 1-2 of cml_network.ipynb, which only took professors.
+Replaces cells 1-2 of legacy/cml_network.ipynb, which only took professors.
 Writes leiden_staff.json: one record per person with name, title, keywords, bio (summary),
 projects, organisation, photo, ORCID, department and a harmonized position.
 
