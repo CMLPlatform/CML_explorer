@@ -143,7 +143,7 @@ def _where(r):
 
 
 def search_papers(db, query, from_year=None, to_year=None, department=None, theme=None, person_id=None, kind=None,
-                  limit=10, passages_per_paper=2):
+                  limit=10, passages_per_paper=2, exclude=()):
     """Search passages (full texts and abstracts) and return the best documents with their best passages."""
     q = fts_query(query)
     if not q:
@@ -164,7 +164,10 @@ def search_papers(db, query, from_year=None, to_year=None, department=None, them
                           FROM passages_fts f JOIN passages s ON s.id = f.rowid JOIN papers p ON p.id = s.paper_id
                           WHERE {' AND '.join(where)} ORDER BY score LIMIT 400""", params).fetchall()
     best = {}
+    exclude = set(exclude or ())
     for r in rows:   # most relevant first; keep a few passages per document
+        if r["paper_id"] in exclude:
+            continue
         e = best.setdefault(r["paper_id"], {"score": 0.0, "hits": []})
         if len(e["hits"]) < passages_per_paper:
             e["score"] += -r["score"] * (1.0 if not e["hits"] else 0.35)
@@ -401,7 +404,10 @@ FORMATS = {
     "topic": """**In short:** two or three sentences: what the CML documents found cover, how many there are and over
 which years (from the facts), and the main finding or approach.
 ### What the documents report
-- Three to six bullets. Each: what was studied, how, and where or in what system; what was found; citation(s).
+- Cover the breadth of the documents, not only the first few: group the findings under three to five sub-topics, taken
+  from the frequent keywords and topics in the facts and the documents shown. Each sub-topic is one bullet that starts
+  with its name in bold, followed by one to three sentences: what was studied, how, and where or in what system; what
+  was found; citation(s). Mention how many documents a sub-topic has when the facts give it.
 ### Who works on it
 - Two to five bullets: **Name** (position): what they did, and how many of the matching documents they are on (from the facts).
 ### Limits
@@ -564,15 +570,15 @@ def _strip_thinking(text):
 # ---------------------------------------------------------------- agent mode
 
 def _agent_system(db, messages, person_id):
-    kind, fact_text = _framing(db, messages, person_id)
-    return kind, (SYSTEM + _person_note(db, person_id, True) + "\n\n" + format_rules(kind)
+    kind, fact_text, scope = _framing(db, messages, person_id)
+    return kind, scope, (SYSTEM + _person_note(db, person_id, True) + "\n\n" + format_rules(kind)
                   + (f"\n\n{fact_text}" if fact_text else ""))
 
 
 def _agent_anthropic(db, messages, person_id, client, on_step):
     import anthropic
     client = client or anthropic.Anthropic()
-    kind, system = _agent_system(db, messages, person_id)
+    kind, scope, system = _agent_system(db, messages, person_id)
     convo = [{"role": m["role"], "content": m["content"]} for m in messages]
     steps = []
     for _ in range(MAX_STEPS):
@@ -586,7 +592,7 @@ def _agent_anthropic(db, messages, person_id, client, on_step):
         convo.append({"role": "user", "content": results})
     last = convo[-1]
     answer = "".join(b.text for b in last["content"] if getattr(b, "type", "") == "text") if last["role"] == "assistant" else ""
-    return answer, steps, kind
+    return answer, steps, kind, scope
 
 
 def _tool_args(raw):
@@ -605,7 +611,7 @@ def _tool_args(raw):
 
 
 def _agent_openai(db, messages, person_id, on_step):
-    kind, system = _agent_system(db, messages, person_id)
+    kind, scope, system = _agent_system(db, messages, person_id)
     convo = [{"role": "system", "content": system}]
     convo += [{"role": m["role"], "content": m["content"]} for m in messages]
     steps, answer = [], ""
@@ -622,7 +628,7 @@ def _agent_openai(db, messages, person_id, on_step):
                        else _run_tool(db, c["function"]["name"], args, person_id, steps, on_step)
                        if c["function"]["name"] in TOOL_FUNCS else json.dumps({"error": "unknown tool"}))
             convo.append({"role": "tool", "tool_call_id": c.get("id", ""), "name": c["function"]["name"], "content": content})
-    return _strip_thinking(answer), steps, kind
+    return _strip_thinking(answer), steps, kind, scope
 
 
 # ---------------------------------------------------------------- retrieve mode
@@ -726,7 +732,13 @@ doing findings finding main topic topics field fields area areas wider know know
 newest past last first many much most often top best good know lead leads leading led expert experts expertise
 work worked group groups department departments working hello thanks thank please
 wie wat waar welke welk hoe werkt werken aan over van het een de en met naar voor sinds door onderzoek onderzoekers
-publiceert gepubliceerd samen samenwerking partners instituut""".split())   # incl. common Dutch question words
+publiceert gepubliceerd samen samenwerking partners instituut found find finds relation relations relate related
+regarding concerning respect joint were was been deal deals dealing phd theses thesis dissertation dissertations
+write wrote written proefschrift proefschriften""".split())
+
+
+def _wants_theses(question):
+    return bool(re.search(r"\b(phd thes[ie]s|theses|thesis|dissertations?|proefschrift(en)?)\b", question, re.I))   # incl. common Dutch question words
 
 
 def _topic_words(db, question, countries=()):
@@ -795,14 +807,36 @@ def year_range(question):
     return None, None
 
 
+def _subtopics(db, ids, words, n=8):
+    """The most frequent OpenAlex keywords and topics among a set of documents, leaving out the question's own words."""
+    if not ids:
+        return [], []
+    kw, tp = {}, {}
+    stems = [w[:5] for w in words]
+    for k in range(0, len(ids), 900):
+        chunk = ids[k:k + 900]
+        for r in db.execute(f"SELECT keywords, topics FROM papers WHERE id IN ({','.join('?' * len(chunk))})", chunk):
+            for field, bag in ((r["keywords"], kw), (r["topics"], tp)):
+                for t in {x.strip() for x in (field or "").split(";") if x.strip()}:
+                    if not any(st in t.lower() for st in stems):
+                        bag[t] = bag.get(t, 0) + 1
+    top = lambda bag: [(t, c) for t, c in sorted(bag.items(), key=lambda x: -x[1]) if c >= 2][:n]
+    return top(kw), top(tp)
+
+
 def facts(db, question, kind, countries=(), person_id=None):
-    """Counts from the database for this question, as text for the model. Everything here is computed, not estimated."""
-    lines = []
+    """Counts from the database for this question, as text for the model, and the set of documents they describe
+    (scope: label, ids, sub-topics) so the UI can list them all. Everything here is computed, not estimated."""
+    lines, scope = [], {"label": "", "ids": [], "subtopics": [], "topic": ""}
     people = list(dict.fromkeys(([person_id] if person_id else []) + _mentioned_people(db, question)))
     words = _topic_words(db, question, countries)
     pfilter, pparams = "", []
-    if person_id:
-        pfilter, pparams = " AND p.id IN (SELECT paper_id FROM authorship WHERE person_id = ?)", [person_id]
+    focus = person_id or (people[0] if people and words and kind == "topic" else None)   # "What has X done on Y?"
+    if focus:
+        pfilter, pparams = " AND p.id IN (SELECT paper_id FROM authorship WHERE person_id = ?)", [focus]
+    if kind == "topic" and _wants_theses(question):
+        pfilter += " AND p.kind = 'thesis'"
+    focus_name = (db.execute("SELECT name FROM people WHERE id = ?", (focus,)).fetchone() or [""])[0] if focus else ""
     y0, y1 = year_range(question)
     if y0:
         pfilter += " AND p.year >= ?"; pparams.append(y0)
@@ -817,8 +851,11 @@ def facts(db, question, kind, countries=(), person_id=None):
         anywhere = {r[0] for r in db.execute(f"""SELECT DISTINCT s.paper_id FROM passages_fts f JOIN passages s ON s.id = f.rowid
                             JOIN papers p ON p.id = s.paper_id WHERE passages_fts MATCH ?{pfilter}""", [strict] + pparams)}
         ft = len(anywhere | {d["id"] for d in docs})
-        terms = ", ".join(f'"{w}"' for w in words) + span
+        terms = ", ".join(f'"{w}"' for w in words) + span + (f", with {focus_name} as author or supervisor" if focus_name else "") + (
+            ", PhD theses only" if kind == "topic" and _wants_theses(question) else "")
         topic_ids = [d["id"] for d in docs]
+        scope.update(label=f"Documents whose title, abstract or keywords contain all of {terms}", ids=topic_ids,
+                     topic=" ".join(words))
         if docs:
             n_th = sum(1 for d in docs if d["kind"] == "thesis")
             recent = sum(1 for d in docs if (d["year"] or 0) >= date.today().year - 3)
@@ -835,6 +872,14 @@ def facts(db, question, kind, countries=(), person_id=None):
                 lines.append("- CML researchers on most of these documents (number of documents; of which as first or last "
                              "author or thesis supervisor): " + "; ".join(
                     f"{w['name']} ({w['rank'] or 'staff'}): {w['n']}; {w['lead']}" for w in who) + ".")
+            kws, tps = _subtopics(db, ids, words)
+            if kws:
+                lines.append("- Most frequent keywords among these documents (number of documents): "
+                             + "; ".join(f"{t}: {c}" for t, c in kws) + ".")
+            if tps:
+                lines.append("- Most frequent research topics among these documents (OpenAlex topics, number of documents): "
+                             + "; ".join(f"{t}: {c}" for t, c in tps) + ".")
+            scope["subtopics"] = [t for t, _ in kws[:6]] or [t for t, _ in tps[:6]]
         else:
             lines.append(f"- No document has all of {terms} in its title, abstract or keywords.")
         lines.append(f"- Documents that contain all of {terms} anywhere in the searchable text (including full texts): {ft}.")
@@ -849,6 +894,20 @@ def facts(db, question, kind, countries=(), person_id=None):
         lead = sum(1 for d in own if d["position"] in ("first", "last"))
         lines.append(f"- {r['name']} ({r['rank'] or 'staff'}, {r['department'] or 'department unknown'}): {len(own)} documents in the "
                      f"database, {_years(own)}; first or last author on {lead}; " + _supervision_text(db, pid, len(sup)) + ".")
+        if kind == "person" and not scope["ids"]:
+            yf, yp = "", []
+            if y0:
+                yf += " AND p.year >= ?"; yp.append(y0)
+            if y1:
+                yf += " AND p.year <= ?"; yp.append(y1)
+            pids = [x[0] for x in db.execute(f"""SELECT DISTINCT a.paper_id FROM authorship a JOIN papers p ON p.id = a.paper_id
+                                                 WHERE a.person_id = ?{yf}""", [pid] + yp)]
+            kws, tps = _subtopics(db, pids, [])
+            if kws:
+                lines.append(f"- Most frequent keywords in {r['name']}'s documents (number of documents): "
+                             + "; ".join(f"{t}: {c}" for t, c in kws) + ".")
+            scope.update(label=f"All documents of {r['name']} in the database{span}", ids=pids,
+                         subtopics=[t for t, _ in kws[:6]], topic=r["name"])
     if kind == "collaboration":
         ccs = list(dict.fromkeys(_countries()[c] for c in countries))
         cname = {_countries()[c]: c.title() for c in countries}
@@ -874,17 +933,44 @@ def facts(db, question, kind, countries=(), person_id=None):
             top = db.execute(f"SELECT pa.institution, pa.country, count(DISTINCT pa.paper_id) k {base} GROUP BY pa.institution ORDER BY k DESC LIMIT 8", params).fetchall()
             who = db.execute(f"""SELECT pe.name, count(DISTINCT pa.paper_id) k {base.replace('WHERE', 'JOIN authorship a ON a.paper_id = pa.paper_id JOIN people pe ON pe.id = a.person_id WHERE', 1)}
                                  GROUP BY pe.id ORDER BY k DESC LIMIT 8""", params).fetchall()
+            if not scope["ids"] or words:
+                jids = [x[0] for x in db.execute(f"SELECT DISTINCT pa.paper_id {base}", params)]
+                scope.update(label=f"Joint papers {label}", ids=jids,
+                             topic=scope["topic"] or (cname.get(cc, "") if cc else "external partners"))
+                if not words:
+                    kws, _ = _subtopics(db, jids, [])
+                    scope["subtopics"] = [t for t, _ in kws[:6]]
+                    if kws:
+                        lines.append("- Most frequent keywords of these joint papers (number of papers): "
+                                     + "; ".join(f"{t}: {c}" for t, c in kws) + ".")
             lines.append(f"- Joint papers {label}: {n[0]}, with {n[1]} different institutions, {n[2]}–{n[3]}. "
                          "Most frequent partners (joint papers): " + "; ".join(f"{t['institution']} ({t['country']}): {t['k']}" for t in top)
                          + ". CML researchers on these papers: " + "; ".join(f"{x['name']}: {x['k']}" for x in who) + ".")
         lines.append("- Joint papers count only papers written at Leiden since 2010 with at most 50 authors.")
     if not lines:
-        return ""
+        return "", scope
     return ("## Facts computed from the database (exact counts: use these, never estimate other counts)\n"
-            + "\n".join(lines))
+            + "\n".join(lines)), scope
 
 
-def gather(db, messages, person_id=None, on_step=None):
+def document_list(db, ids, cap=500):
+    """Every document of a scope, newest first, for the full publication list under an answer."""
+    rows = []
+    ids = list(ids)
+    for k in range(0, len(ids), 900):
+        chunk = ids[k:k + 900]
+        rows += db.execute(f"""SELECT id, year, title, venue, kind, doi, url, fulltext FROM papers
+                               WHERE id IN ({','.join('?' * len(chunk))})""", chunk).fetchall()
+    out = []
+    for r in sorted(rows, key=lambda r: (-(r["year"] or 0), r["title"] or ""))[:cap]:
+        people = [x[0] for x in db.execute("""SELECT pe.name FROM authorship a JOIN people pe ON pe.id = a.person_id
+                                              WHERE a.paper_id = ?""", (r["id"],))]
+        out.append({"id": r["id"], "year": r["year"], "title": r["title"], "venue": r["venue"], "kind": r["kind"],
+                    "url": r["doi"] or r["url"], "fulltext": bool(r["fulltext"]), "cml_people": people})
+    return out
+
+
+def gather(db, messages, person_id=None, on_step=None, kind=None, scope=None):
     """The fixed set of searches for retrieve mode. Returns (context text, steps)."""
     users = [m["content"] for m in messages if m["role"] == "user"]
     question = users[-1]
@@ -909,8 +995,28 @@ def gather(db, messages, person_id=None, on_step=None):
     topical = fts_query(query) is not None
     if topical and not person_id:
         run("find_experts", query=query, limit=8)
-    if topical:
-        run("search_papers", query=query, limit=8, **({"from_year": y0} if y0 else {}), **({"to_year": y1} if y1 else {}))
+    years = {**({"from_year": y0} if y0 else {}), **({"to_year": y1} if y1 else {})}
+    if _wants_theses(question):
+        years["kind"] = "thesis"
+    named = _mentioned_people(db, question)
+    if not person_id and named and kind == "topic":   # "What has X done on Y?": search X's documents
+        years["person_id"] = named[0]
+    if topical and kind == "topic":
+        # a broad picture: more documents with one passage each, plus a few per frequent sub-topic
+        seen = []
+        out = json.loads(_run_tool(db, "search_papers", {"query": query, "limit": 10, "passages_per_paper": 1, **years},
+                                   person_id, steps, on_step))
+        seen += [r["id"] for r in out.get("results", [])]
+        parts.append(_brief("search_papers", out, abstract_chars=380))
+        for sub in (scope or {}).get("subtopics", [])[:3]:
+            out = json.loads(_run_tool(db, "search_papers", {"query": f"{(scope or {}).get('topic') or query} {sub}", "limit": 3,
+                                                              "passages_per_paper": 1, "exclude": seen, **years},
+                                       person_id, steps, on_step))
+            seen += [r["id"] for r in out.get("results", [])]
+            if out.get("results"):
+                parts.append(_brief("search_papers", out, abstract_chars=380))
+    elif topical:
+        run("search_papers", query=query, limit=8, **years)
     return "\n\n".join(parts), steps
 
 
@@ -919,12 +1025,12 @@ def _framing(db, messages, person_id):
     users = [m["content"] for m in messages if m["role"] == "user"]
     question = users[-1] if len(users[-1].split()) > 5 or len(users) < 2 else users[-2] + " " + users[-1]
     kind, countries = question_kind(db, question, person_id)
-    return kind, facts(db, question, kind, countries, person_id)
+    return (kind, *facts(db, question, kind, countries, person_id))
 
 
 def _retrieve(db, messages, person_id, client, on_step):
-    context, steps = gather(db, messages, person_id, on_step)
-    kind, fact_text = _framing(db, messages, person_id)
+    kind, fact_text, scope = _framing(db, messages, person_id)
+    context, steps = gather(db, messages, person_id, on_step, kind, scope)
     system = SYSTEM_RETRIEVE + _person_note(db, person_id, False) + "\n\n" + format_rules(kind)
     history = [{"role": m["role"], "content": m["content"]} for m in messages[:-1]][-4:]
     final = {"role": "user", "content": f"{fact_text}\n\nSearch results:\n\n{context}\n\nQuestion: {messages[-1]['content']}"}
@@ -936,7 +1042,7 @@ def _retrieve(db, messages, person_id, client, on_step):
         answer = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
     else:
         answer = _strip_thinking(_openai_chat([{"role": "system", "content": system}] + history + [final]).get("content"))
-    return answer, steps, kind
+    return answer, steps, kind, scope
 
 
 # ---------------------------------------------------------------- entry points
@@ -955,11 +1061,11 @@ def ask(messages, person_id=None, db=None, client=None, on_step=None):
     Returns {"answer", "references": [paper records cited], "steps": [searches made], "model", "mode"}."""
     db = db or connect()
     if MODE == "retrieve":
-        answer, steps, kind = _retrieve(db, messages, person_id, client, on_step)
+        answer, steps, kind, scope = _retrieve(db, messages, person_id, client, on_step)
     elif PROVIDER == "anthropic":
-        answer, steps, kind = _agent_anthropic(db, messages, person_id, client, on_step)
+        answer, steps, kind, scope = _agent_anthropic(db, messages, person_id, client, on_step)
     else:
-        answer, steps, kind = _agent_openai(db, messages, person_id, on_step)
+        answer, steps, kind, scope = _agent_openai(db, messages, person_id, on_step)
     answer = _clean_citations(answer or "") or "I could not finish the search. Try a narrower question."
     refs = []
     for wid in dict.fromkeys(re.findall(r"\[([WH]\d+)\]", answer)):
@@ -969,8 +1075,10 @@ def ask(messages, person_id=None, db=None, client=None, on_step=None):
         else:   # an id the model made up: drop the citation rather than show a broken reference
             answer = answer.replace(f" [{wid}]", "").replace(f"[{wid}]", "")
     model = MODEL or (_local_model or "local model")
+    docs = document_list(db, scope["ids"]) if scope.get("ids") else []
     return {"answer": answer, "references": refs, "steps": steps, "model": model, "mode": MODE, "provider": PROVIDER,
-            "kind": kind}
+            "kind": kind, "documents": {"label": scope.get("label", ""), "count": len(scope.get("ids", [])), "items": docs},
+            "explore": {"topic": scope.get("topic", ""), "subtopics": scope.get("subtopics", [])}}
 
 
 def status():

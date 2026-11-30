@@ -257,6 +257,16 @@
   .msg .refs ol { margin:0; padding-left:18px; } .msg .refs a { color:inherit; }
   .msg .steps { font-size:11.5px; color:var(--mute); margin-bottom:6px; }
   .msg.err { border-color:#e8b4b4; background:#fff6f6; }
+  .msg .explore { margin-top:10px; font-size:12px; color:var(--mute); }
+  .msg .explore .chip { font-size:12px; padding:2px 9px; }
+  .msg .doclist { margin-top:8px; font-size:12.5px; }
+  .msg .doclist summary { cursor:pointer; color:var(--accent); font-weight:600; font-size:12.5px; }
+  .msg .doclist .dltools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0 6px; }
+  .msg .doclist .dltools input { flex:1; min-width:160px; padding:4px 8px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+  .msg .doclist ol { margin:0; padding-left:22px; max-height:420px; overflow-y:auto; }
+  .msg .doclist li { margin:0 0 6px; line-height:1.4; }
+  .msg .doclist li a { color:inherit; }
+  .msg .doclist .dm { color:var(--mute); font-size:11.5px; }
   .askbar { display:flex; gap:8px; align-items:flex-end; }
   .askbar textarea { flex:1; min-height:44px; max-height:160px; resize:vertical; padding:8px 10px; border:1px solid var(--line); border-radius:8px; font:inherit; }
   .askbar .btn.primary { background:var(--accent); color:#fff; border-color:var(--accent); padding:8px 16px; }
@@ -1558,9 +1568,50 @@ function renderAsk() {
     : m.error ? `<div class="msg bot err">${esc(m.error)}</div>`
     : `<div class="msg bot">${m.steps && m.steps.length ? `<div class="steps">Looked up: ${m.steps.map(s => esc(s.tool.replace("_", " ") + (s.input.id ? ` ${s.input.id}` : "") + (s.input.query ? ` “${s.input.query}”` : s.input.name ? ` ${s.input.name}` : ""))).join(" · ")}</div>` : ""}
        ${mdToHtml(m.content, m.refs || [])}
-       ${(m.refs || []).length ? `<div class="refs"><ol>${m.refs.map(r => { const au = (r.authors || "").split((r.authors || "").includes(";") ? ";" : ","), link = r.doi || r.url; return `<li id="ref-${r.id}">${esc(au[0].trim())}${au.length > 1 ? " et al." : ""} (${r.year}). ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(r.title)}</a>` : esc(r.title)}${r.venue ? ". <i>" + esc(r.venue) + "</i>" : ""}${r.kind === "thesis" && !/thesis/i.test(r.venue || "") ? " (PhD thesis)" : ""}${r.fulltext ? "" : ` <small>· abstract only</small>`}</li>`; }).join("")}</ol></div>` : ""}</div>`).join("")
+       ${(m.refs || []).length ? `<div class="refs"><ol>${m.refs.map(r => { const au = (r.authors || "").split((r.authors || "").includes(";") ? ";" : ","), link = r.doi || r.url; return `<li id="ref-${r.id}">${esc(au[0].trim())}${au.length > 1 ? " et al." : ""} (${r.year}). ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(r.title)}</a>` : esc(r.title)}${r.venue ? ". <i>" + esc(r.venue) + "</i>" : ""}${r.kind === "thesis" && !/thesis/i.test(r.venue || "") ? " (PhD thesis)" : ""}${r.fulltext ? "" : ` <small>· abstract only</small>`}</li>`; }).join("")}</ol></div>` : ""}${exploreHtml(m)}${docListHtml(m, k)}</div>`).join("")
     + (ask.busy ? `<div class="msg bot thinking">Searching CML papers and theses…</div>` : "");
 }
+// Follow-up questions offered under an answer: one per frequent sub-topic, plus narrowing in time
+function exploreHtml(m) {
+  const ex = m.explore || {}, t = ex.topic, kind = m.kind;
+  if (!t || !["topic", "person", "collaboration"].includes(kind)) return "";
+  const y = new Date().getFullYear() - 5;
+  const qs = (ex.subtopics || []).slice(0, 5).map(s => [s,
+    kind === "person" ? `What has ${t} done on ${s}?`
+    : kind === "collaboration" ? `What joint work with partners in ${t} is about ${s}?`
+    : `What has CML found on ${s} in relation to ${t}?`]);
+  qs.push([`since ${y}`, kind === "person" ? `What has ${t} published since ${y}?`
+    : kind === "collaboration" ? `Which joint papers with partners in ${t} were published since ${y}?`
+    : `What has CML published on ${t} since ${y}?`]);
+  if (kind === "topic") qs.push(["PhD theses", `Which CML PhD theses deal with ${t}?`]);
+  return `<div class="explore">Explore further: ${qs.map(([l, q]) => `<button type="button" class="chip" data-askq="${esc(q)}" title="${esc(q)}">${esc(l)}</button>`).join("")}</div>`;
+}
+// The complete set of documents behind an answer's counts, with a filter and a CSV download
+function docListHtml(m, k) {
+  const d = m.documents;
+  if (!d || !d.count) return "";
+  const more = d.count > d.items.length ? ` (the newest ${d.items.length} are shown)` : "";
+  return `<details class="doclist"><summary>All ${d.count.toLocaleString("en")} documents</summary>
+    <div class="dm">${esc(d.label)}${more}. Newest first.</div>
+    <div class="dltools"><input type="search" placeholder="Filter by word, author or year…" data-dlfilter="${k}"><button type="button" class="btn" data-dlcsv="${k}">Download CSV</button></div>
+    <ol>${d.items.map(x => `<li data-dltext="${esc([x.year, x.title, x.venue, (x.cml_people || []).join(" ")].join(" ").toLowerCase())}">${x.year || "n.d."} · ${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)}${x.venue ? ` <i class="dm">${esc(x.venue)}</i>` : ""}${x.kind === "thesis" && !/thesis/i.test(x.venue || "") ? " <span class=\"dm\">(PhD thesis)</span>" : ""}
+      <div class="dm">${esc((x.cml_people || []).join(", ") || "no current CML author listed")}${x.fulltext ? "" : " · abstract only"}</div></li>`).join("")}</ol></details>`;
+}
+function downloadDocs(k) {
+  const d = (ask.msgs[k] || {}).documents; if (!d) return;
+  const q = v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+  const rows = [["year", "title", "venue", "type", "cml_people", "full_text", "link", "id"]].concat(
+    d.items.map(x => [x.year, x.title, x.venue, x.kind, (x.cml_people || []).join("; "), x.fulltext ? "yes" : "abstract only", x.url, x.id]));
+  const blob = new Blob(["\ufeff" + rows.map(r => r.map(q).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "cml-documents.csv"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+document.addEventListener("input", e => {
+  const k = e.target.dataset && e.target.dataset.dlfilter; if (k === undefined) return;
+  const v = e.target.value.trim().toLowerCase(), list = e.target.closest(".doclist");
+  list.querySelectorAll("li[data-dltext]").forEach(li => { li.style.display = !v || li.dataset.dltext.includes(v) ? "" : "none"; });
+});
+
 async function sendAsk(q) {
   q = (q || "").trim(); if (!q || ask.busy) return;
   ask.msgs.push({ role: "user", content: q }); ask.busy = true; $("askQ").value = ""; renderAsk();
@@ -1568,7 +1619,8 @@ async function sendAsk(q) {
     const r = await fetch(ask.base + "api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ person_id: ask.person, messages: ask.msgs.filter(m => !m.error).map(m => ({ role: m.role, content: m.content })) }) });
     const out = await r.json();
-    ask.msgs.push(r.ok ? { role: "assistant", content: out.answer, refs: out.references, steps: out.steps } : { role: "assistant", error: out.error || "The assistant did not answer." });
+    ask.msgs.push(r.ok ? { role: "assistant", content: out.answer, refs: out.references, steps: out.steps, kind: out.kind,
+                           documents: out.documents, explore: out.explore } : { role: "assistant", error: out.error || "The assistant did not answer." });
   } catch (e) { ask.msgs.push({ role: "assistant", error: ask.base ? "Could not reach the online assistant. Try again in a minute." : "Could not reach the assistant. Is serve.py still running?" }); }
   ask.busy = false; renderAsk();
   const log = $("askLog"); log.lastElementChild && log.lastElementChild.scrollIntoView({ block: "start", behavior: "smooth" });
@@ -1683,6 +1735,7 @@ document.addEventListener("click", e => {
   if (ab) { ask.person = ab.dataset.askabout; ask.msgs = []; state.tab = "ask"; state.card = null; markSeg("tabs", "tab", "ask"); render(); $("askQ").focus(); return; }
   if (t.id === "askAll") { ask.person = null; ask.msgs = []; renderAsk(); return; }
   if (t.id === "askRetry") { ask.api = null; renderAsk(); return; }
+  if (t.dataset && t.dataset.dlcsv !== undefined) { downloadDocs(+t.dataset.dlcsv); return; }
   if (t.closest("[data-ref]")) { e.preventDefault(); const el = document.getElementById("ref-" + t.closest("[data-ref]").dataset.ref); if (el) { el.scrollIntoView({ block: "center", behavior: "smooth" }); el.style.background = "#fff3c4"; setTimeout(() => el.style.background = "", 1500); } return; }
   const op = t.closest("[data-open]");
   if (op) { openPerson(op.dataset.open); return; }
