@@ -68,6 +68,7 @@ def main():
         kind TEXT, url TEXT, fulltext INTEGER, fulltext_source TEXT, fulltext_note TEXT, licence TEXT, open_licence INTEGER);
     CREATE TABLE authorship (paper_id TEXT, person_id TEXT, position TEXT, at_leiden INTEGER, corresponding INTEGER);
     CREATE TABLE partners (paper_id TEXT, institution TEXT, country TEXT, type TEXT);
+    CREATE TABLE supervision (supervisor_id TEXT, candidate TEXT, candidate_id TEXT, status TEXT, url TEXT);
     CREATE TABLE passages (id INTEGER PRIMARY KEY, paper_id TEXT, n INTEGER, kind TEXT, section TEXT, page INTEGER,
         file TEXT, text TEXT, public INTEGER);
     CREATE INDEX a_paper ON authorship(paper_id); CREATE INDEX a_person ON authorship(person_id);
@@ -90,6 +91,23 @@ def main():
         db.execute("INSERT INTO people VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)", row)
         db.execute("INSERT INTO people_fts VALUES (?,?,?,?,?)", (pid, p["name"], row[7] + "; " + row[6], row[5], row[8]))
         known.add(pid)
+
+    # PhD candidates listed on staff pages: current (link to their staff page) and former (link to their thesis)
+    staff_json = load_json(HERE / "leiden_staff.json", [])
+    pid_of = {p["profile_url"].rstrip("/"): url_to_id[p["profile_url"]] for p in people_csv}
+    has_phd_field = any("phd_candidates" in p for p in staff_json)
+    for p in staff_json:
+        sup = pid_of.get((p.get("profile_url") or "").rstrip("/"))
+        if not sup:
+            continue
+        for status, key in (("current", "phd_candidates"), ("former", "former_phd_candidates")):
+            for c in p.get(key) or []:
+                db.execute("INSERT INTO supervision VALUES (?,?,?,?,?)",
+                           (sup, c["name"], pid_of.get(c["url"].rstrip("/")), status, c["url"]))
+    if not has_phd_field:
+        print("Note: leiden_staff.json has no PhD candidate lists yet: run scrape_staff.py to add them.")
+    db.execute("CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT)")
+    db.execute("INSERT INTO meta VALUES ('phd_lists', ?)", ("yes" if has_phd_field else "no",))
 
     def fulltext_info(wid):
         s = downloads.get(wid) or {}

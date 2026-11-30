@@ -132,11 +132,18 @@ def extract_profile(url, list_role):
             if text and text != title and not NOISE.match(text) and text not in summary_parts:
                 summary_parts.append(text)
 
-    projects, organisation = [], []
+    projects, organisation, phd_current, phd_former = [], [], [], []
     for box in soup.select("article.profile div.box"):
         heading = box.find("h2")
         box_title = heading.get_text().strip().lower() if heading else ""
-        if "research" in box_title:
+        if box_title in ("phd candidates", "former phd candidates"):
+            # current candidates link to their staff page, former ones to their thesis in the Leiden repository
+            for a in box.select("a[href]"):
+                who = clean((a.find("strong") or a).get_text())
+                if who:
+                    (phd_current if box_title == "phd candidates" else phd_former).append(
+                        {"name": who, "url": urljoin(BASE_URL, a["href"])})
+        elif "research" in box_title:
             for li in box.select("li"):
                 a = li.find("a", href=True)
                 if not a:
@@ -167,6 +174,8 @@ def extract_profile(url, list_role):
         "profile_url": url,
         "orcid": orcid.group(1) if orcid else "",
         "units": units,
+        "phd_candidates": phd_current,          # current PhD candidates this person supervises (staff page)
+        "former_phd_candidates": phd_former,    # with a link to the thesis
     }
 
 

@@ -16,8 +16,8 @@ Two ways to use a language model (settings in .env, next to this file or one fol
       LLM_PROVIDER=mistral, MISTRAL_API_KEY=..., LLM_MODEL=mistral-medium-latest (default)
   Hugging Face Inference Providers (OpenAI-compatible router; paid from the account's monthly credit):
       LLM_PROVIDER=hf, HF_TOKEN=... (fine-grained token with "Make calls to Inference Providers"),
-      LLM_MODEL=openai/gpt-oss-120b:nebius (default; the suffix chooses the provider: Nebius, EU company, fast)
-      LLM_FALLBACK_MODEL=openai/gpt-oss-120b:ovhcloud (optional; used when LLM_MODEL fails: OVHcloud, France, slower)
+      LLM_MODEL=openai/gpt-oss-120b (default: Hugging Face picks an available provider; add :provider, e.g. :cerebras, to fix one)
+      LLM_FALLBACK_MODEL=openai/gpt-oss-120b:together (optional; used when LLM_MODEL fails)
   Claude:
       LLM_PROVIDER=anthropic, ANTHROPIC_API_KEY=..., LLM_MODEL=claude-sonnet-5-5 (default)
 
@@ -34,6 +34,7 @@ What is sent to the model: the question and the search results (metadata, abstra
 are openly available in the Leiden repository or elsewhere). With a local model nothing leaves the computer.
 """
 import json
+from datetime import date
 import os
 import re
 import sqlite3
@@ -62,7 +63,7 @@ def load_env():
 load_env()
 PROVIDER = (os.environ.get("LLM_PROVIDER") or ("anthropic" if os.environ.get("ANTHROPIC_API_KEY") else
                                               "mistral" if os.environ.get("MISTRAL_API_KEY") else "local")).lower()
-DEFAULT_MODEL = {"anthropic": "claude-sonnet-5-5", "mistral": "mistral-medium-latest", "hf": "openai/gpt-oss-120b:nebius"}
+DEFAULT_MODEL = {"anthropic": "claude-sonnet-5-5", "mistral": "mistral-medium-latest", "hf": "openai/gpt-oss-120b"}
 DEFAULT_URL = {"mistral": "https://api.mistral.ai/v1", "hf": "https://router.huggingface.co/v1"}
 KEY_NAME = {"mistral": "MISTRAL_API_KEY", "hf": "HF_TOKEN"}   # where each hosted OpenAI-compatible service keeps its key
 MODEL = os.environ.get("LLM_MODEL") or os.environ.get("CML_ASSISTANT_MODEL") or DEFAULT_MODEL.get(PROVIDER, "")
@@ -71,6 +72,7 @@ BASE_URL = (os.environ.get("LLM_BASE_URL") or DEFAULT_URL.get(PROVIDER, "http://
 MODE = (os.environ.get("LLM_MODE") or ("retrieve" if PROVIDER == "local" else "agent")).lower()
 LLM_API_KEY = os.environ.get("LLM_API_KEY") or os.environ.get(KEY_NAME.get(PROVIDER, ""), "")
 MAX_STEPS = 8
+TEMPERATURE = float(os.environ.get("LLM_TEMPERATURE", "0.1"))   # low: factual answers, same form every time
 
 STOP = set("""a an and are as at be by can do does for from has have how i in into is it its me of on or our over
 than that the their them there these they this to was we what when where which who whom why will with within work
@@ -228,7 +230,7 @@ def find_experts(db, query, department=None, position=None, theme=None, limit=10
     return {"query": query, "experts": [{
         "person_id": e["row"]["id"], "name": e["row"]["name"], "position": e["row"]["rank"],
         "department": e["row"]["department"], "cml_themes": e["row"]["cml_themes"],
-        "matching_papers": len(e["papers"]), "profile_mentions_topic": bool(e.get("profile_match")),
+        "related_papers_found": len(e["papers"]), "profile_mentions_topic": bool(e.get("profile_match")),   # loose count
         "latest_matching_year": max((y or 0 for y, _, _ in e["papers"]), default=None),
         "top_papers": [{"id": i, "year": y, "title": t} for y, t, i in e["papers"][:4]],   # most relevant first
     } for e in ranked]}
@@ -282,7 +284,8 @@ def get_person(db, name):
             "frequent_external_partners": [f"{p['institution']}, {p['country']} ({p['n']})" for p in partners],
             "recent_papers": [dict(p) for p in papers], "most_cited_papers": [dict(p) for p in cited],
             "phd_theses": [{"id": t["id"], "year": t["year"], "title": t["title"], "phd_candidate": t["authors"],
-                            "role": "own thesis" if t["position"] in ("first", "listed") else t["position"]} for t in theses]}
+                            "role": "own thesis" if t["position"] in ("first", "listed") else t["position"]} for t in theses],
+            "phd_supervision": _supervision(db, pid) or "not known (staff pages not read for this)"}
 
 
 def get_papers(db, ids):
@@ -344,7 +347,8 @@ TOOLS = [
          "limit": {"type": "integer", "description": "max passages, default 6"}}, "required": ["id"]}},
     {"name": "find_experts",
      "description": "Rank CML researchers by how much and how recently they publish on a topic (and whether their "
-                    "profile mentions it). Use for 'who works on / who leads / who should I talk to'.",
+                    "profile mentions it). Use for 'who works on / who leads / who should I talk to'. related_papers_found is "
+                    "a loose count (papers matching any search word): for statements about numbers use the facts.",
      "input_schema": {"type": "object", "properties": {
          "query": {"type": "string"},
          "department": {"type": "string", "enum": ["Industrial ecology", "Environmental biology"]},
@@ -370,6 +374,69 @@ TOOLS = [
 TOOL_FUNCS = {"search_papers": search_papers, "read_paper": read_paper, "find_experts": find_experts,
               "get_person": get_person, "get_papers": get_papers, "collaborations": collaborations}
 
+# How answers are written. Shared by both modes; the main cause of overstated answers is the model filling gaps with
+# confident wording, so these rules come first and are repeated in every request.
+STYLE = """How to write (these rules matter more than sounding complete):
+- Report what the documents say, at the strength they say it. Keep the authors' hedges ("suggests", "in this case
+  study", "under these assumptions"). Write "the study estimates / finds / proposes", not "CML has shown / proved".
+- Give each finding its scope where the passage gives it: kind of study or method, and the place, system, substance or
+  period studied. A finding from one case study is not a general result.
+- Numbers only when they appear in a passage shown to you; copy them with their units and conditions.
+- No promotional or evaluative words unless you quote them from a document: leading, pioneering, world-class,
+  groundbreaking, cutting-edge, state-of-the-art, comprehensive, extensive, robust, crucial, vital, key, major, unique,
+  novel, significant (except in the statistical sense), strong expertise, at the forefront, renowned, impressive.
+- Size claims come from the facts computed from the database: say how many documents support a statement. One or two
+  documents are "a paper" or "two papers", not "a research line" or "CML's work on X".
+- Only say a person leads a line of work when the facts show it (most of the matching documents, mostly first or last
+  author or supervisor, senior position). Otherwise write "has worked on", "co-authored", "contributed to".
+- When a document is available as title and abstract only, do not describe its methods or results in more detail than
+  the abstract does.
+- Parts of the question the documents do not cover go under the limits heading. Never fill them with general knowledge
+  presented as CML's work.
+- A count of zero, or something missing from the results, means the database has no record of it, not that it does
+  not exist. Write "the database lists no …", never "has not …" or "has never …".
+- Plain, factual sentences. No introductions ("Great question"), no closing summaries or offers."""
+
+FORMATS = {
+    "topic": """**In short:** two or three sentences: what the CML documents found cover, how many there are and over
+which years (from the facts), and the main finding or approach.
+### What the documents report
+- Three to six bullets. Each: what was studied, how, and where or in what system; what was found; citation(s).
+### Who works on it
+- Two to five bullets: **Name** (position): what they did, and how many of the matching documents they are on (from the facts).
+### Limits
+- One to three bullets: parts of the question the documents do not cover; documents seen as abstract only; anything uncertain.""",
+    "person": """**In short:** two sentences: position, department, and the main topics of their documents.
+### Main lines of work
+- Three to five bullets. Each: a topic, what they did on it (method, system or place), citation(s), and the number of documents if known.
+### Collaborators
+- CML co-authors and external partners, with joint-paper counts where the facts give them.
+### PhD supervision
+- Current PhD candidates and completed theses as (co-)supervisor, from the facts; if the facts say it is not known, say so.
+### Limits
+- One or two bullets: what the database may miss (recent papers, documents seen as abstract only).""",
+    "collaboration": """**In short:** two sentences with the counts from the facts: how many joint papers, with which countries or institutions, over which years.
+### Partners
+- The main partner institutions or countries with their joint-paper counts.
+### Joint work
+- Two to five bullets: what the joint papers are about, with citations.
+### Who at CML
+- The CML researchers involved, with their joint-paper counts.
+### Limits
+- One or two bullets, e.g. only papers written at Leiden since 2010 are counted; papers with more than 50 authors are left out.""",
+    "other": """One to four plain sentences, no headings. If the message is not a question about CML research (a greeting,
+a question about the assistant itself), say briefly what you can help with: CML's research on a topic, who works on it,
+a researcher's work, and CML's partners.""",
+}
+
+
+def format_rules(kind):
+    return (f"Answer format (use exactly these headings, translated if you answer in another language; skip a section only "
+            f"if there is nothing for it, and then write one line saying so; if the user asks for a specific form, such as "
+            f"a list of papers or one sentence, give that instead):\n{FORMATS[kind]}\n"
+            "Markdown only as shown: **bold**, ### headings, bullets. No tables, no HTML.")
+
+
 SYSTEM = """You are the research assistant of the Institute of Environmental Sciences (CML), Leiden University. You help
 colleagues find out what CML works on, who works on it, and with whom, using only the institute's publication database
 (papers by current CML staff, from OpenAlex and their staff pages; CML PhD theses; the full text where it could be
@@ -381,15 +448,15 @@ How to work:
 - Cite every claim about a document with its id in square brackets, e.g. [W4404281134] or [H3497379]. Only cite ids
   returned by the tools. When a claim comes from a full-text passage you may add its page, e.g. [W4404281134] (p. 7).
 - Prefer the evidence passages over abstracts for methods, numbers and findings; use read_paper to check details.
-- Name the CML researchers behind the work and their role (first/last author, position, department). Distinguish who
-  leads a line of work (senior, last author, many papers) from who contributes.
+- Name the CML researchers behind the work and their role (first/last author, supervisor, position, department).
 - "State of the art" means the state of CML's own work unless the user asks about the wider field; if they do, say
   clearly which parts come from CML papers and which from your general knowledge.
 - Be clear about limits: some documents are searchable by title and abstract only (the results say which); recent
   papers may be missing; people who joined recently or have no ORCID may be under-represented.
 - PhD theses: name the PhD candidate and the CML supervisors.
-- Answer in the language of the user's last question (usually English). Be concise: a short overview, then the specifics. Use short paragraphs or a few bullets.
-- Format: simple Markdown only (### headings, **bold**, bullet lists). No tables, no HTML tags such as <br>."""
+- Answer in the language of the user's last question (usually English).
+
+""" + STYLE
 
 
 def _person_note(db, person_id, agent):
@@ -455,7 +522,7 @@ def local_model():
 
 
 def _openai_chat(messages, tools=None, max_tokens=1800):
-    body = {"model": local_model(), "messages": messages, "temperature": 0.2, "max_tokens": max_tokens}
+    body = {"model": local_model(), "messages": messages, "temperature": TEMPERATURE, "max_tokens": max_tokens}
     if tools:
         body["tools"] = [{"type": "function", "function": {"name": t["name"], "description": t["description"],
                                                            "parameters": t["input_schema"]}} for t in tools]
@@ -496,14 +563,21 @@ def _strip_thinking(text):
 
 # ---------------------------------------------------------------- agent mode
 
+def _agent_system(db, messages, person_id):
+    kind, fact_text = _framing(db, messages, person_id)
+    return kind, (SYSTEM + _person_note(db, person_id, True) + "\n\n" + format_rules(kind)
+                  + (f"\n\n{fact_text}" if fact_text else ""))
+
+
 def _agent_anthropic(db, messages, person_id, client, on_step):
     import anthropic
     client = client or anthropic.Anthropic()
-    system = SYSTEM + _person_note(db, person_id, True)
+    kind, system = _agent_system(db, messages, person_id)
     convo = [{"role": m["role"], "content": m["content"]} for m in messages]
     steps = []
     for _ in range(MAX_STEPS):
-        resp = client.messages.create(model=MODEL, max_tokens=2500, system=system, tools=TOOLS, messages=convo)
+        resp = client.messages.create(model=MODEL, max_tokens=2500, temperature=TEMPERATURE, system=system, tools=TOOLS,
+                                      messages=convo)
         convo.append({"role": "assistant", "content": resp.content})
         if resp.stop_reason != "tool_use":
             break
@@ -512,7 +586,7 @@ def _agent_anthropic(db, messages, person_id, client, on_step):
         convo.append({"role": "user", "content": results})
     last = convo[-1]
     answer = "".join(b.text for b in last["content"] if getattr(b, "type", "") == "text") if last["role"] == "assistant" else ""
-    return answer, steps
+    return answer, steps, kind
 
 
 def _tool_args(raw):
@@ -531,7 +605,8 @@ def _tool_args(raw):
 
 
 def _agent_openai(db, messages, person_id, on_step):
-    convo = [{"role": "system", "content": SYSTEM + _person_note(db, person_id, True)}]
+    kind, system = _agent_system(db, messages, person_id)
+    convo = [{"role": "system", "content": system}]
     convo += [{"role": m["role"], "content": m["content"]} for m in messages]
     steps, answer = [], ""
     for _ in range(MAX_STEPS):
@@ -547,7 +622,7 @@ def _agent_openai(db, messages, person_id, on_step):
                        else _run_tool(db, c["function"]["name"], args, person_id, steps, on_step)
                        if c["function"]["name"] in TOOL_FUNCS else json.dumps({"error": "unknown tool"}))
             convo.append({"role": "tool", "tool_call_id": c.get("id", ""), "name": c["function"]["name"], "content": content})
-    return _strip_thinking(answer), steps
+    return _strip_thinking(answer), steps, kind
 
 
 # ---------------------------------------------------------------- retrieve mode
@@ -561,13 +636,13 @@ Rules:
 - Cite every claim about a document with its id in square brackets exactly as given, e.g. [W4404281134] or [H3497379].
   One id per bracket. You may add the page of a passage after it, e.g. [W4404281134] (p. 7). Never invent ids, papers,
   people or numbers.
-- Name the CML researchers behind the work. Say who leads a line of work (many papers, last or first author, senior
-  position) and who contributes.
+- Name the CML researchers behind the work and their role.
 - If the results do not answer the question, say so plainly and suggest a narrower or different question.
 - Base findings, methods and numbers on the passages shown. Do not present general knowledge as CML's work.
 - For PhD theses, name the PhD candidate and the CML supervisors.
-- Format: simple Markdown only (### headings, **bold**, bullet lists). No tables, no HTML tags such as <br>.
-- Be concise: a two-sentence overview, then the specifics in a few short bullets. Answer in the language of the user's last question (usually English)."""
+- Answer in the language of the user's last question (usually English).
+
+""" + STYLE
 
 _COUNTRIES = None
 
@@ -616,11 +691,12 @@ def _brief(tool, out, abstract_chars=450):
         ps = "\n".join(f"  ({p['where']}): {p['text'][:1200]}" for p in out["passages"])
         return f"## [{out['id']}] {out['title']} ({out['year']}) [{out['text_available']}]\n{ps}"
     if tool == "find_experts":
-        lines = [f"## CML researchers ranked for \"{out['query']}\""]
+        lines = [f"## CML researchers ranked by relevance for \"{out['query']}\" (for counts, use the facts)"]
         for e in out["experts"]:
             ex = "; ".join(f"[{p['id']}] {p['title']} ({p['year']})" for p in e["top_papers"][:2])
-            lines.append(f"- {e['name']} ({e['position']}, {e['department']}; themes: {e['cml_themes']}): {e['matching_papers']} matching papers, "
-                         f"latest {e['latest_matching_year']}{'; profile mentions the topic' if e['profile_mentions_topic'] else ''}. e.g. {ex}")
+            # no paper count here: it counts papers matching any search word; the facts give the exact counts
+            lines.append(f"- {e['name']} ({e['position']}, {e['department']}; themes: {e['cml_themes']}): latest related paper "
+                         f"{e['latest_matching_year']}{'; profile mentions the topic' if e['profile_mentions_topic'] else ''}. e.g. {ex}")
         return "\n".join(lines)
     if tool == "get_person":
         if "ambiguous" in out:
@@ -632,11 +708,180 @@ def _brief(tool, out, abstract_chars=450):
                 f"Themes: {out['cml_themes']}. Topics: {out['topic_tags']}. Keywords: {out['profile_keywords']}\n"
                 f"Bio: {out['bio'][:700]}\nPapers: {out['papers_counted']} ({out['papers_written_at_leiden']} at Leiden). "
                 f"CML co-authors: {', '.join(out['frequent_cml_coauthors'][:6])}. External partners: {', '.join(out['frequent_external_partners'][:5])}\n"
-                f"Recent papers: {rec}\nMost cited: {cit}" + (f"\nPhD theses: {th}" if th else ""))
+                f"Recent papers: {rec}\nMost cited: {cit}" + (f"\nPhD theses: {th}" if th else "")
+                + (f"\nPhD candidates on their staff page: current: {', '.join(out['phd_supervision']['current']) or 'none listed'}; "
+                   f"former: {len(out['phd_supervision']['former'])}" if isinstance(out.get("phd_supervision"), dict) else ""))
     if tool == "collaborations":
         return ("## Collaborations (" + out["note"] + ")\nInstitutions: " + "; ".join(out["institutions"][:10])
                 + "\nCountries: " + "; ".join(out["countries"][:10]) + "\nCML people involved: " + "; ".join(out["cml_people"][:8]))
     return f"## {tool}\n" + json.dumps(out, ensure_ascii=False, default=str)[:3000]
+
+
+# ---------------------------------------------------------------- facts computed in code (counts the model must not guess)
+
+NOT_TOPIC = set("""partner partners partnering collaborate collaborates collaborating collaboration collaborations
+collaborator collaborators country countries institution institutions university universities abroad international
+published publish publishes publications publication since until between year years people person who whose does done
+doing findings finding main topic topics field fields area areas wider know known knowledge current currently new
+newest past last first many much most often top best good know lead leads leading led expert experts expertise
+work worked group groups department departments working hello thanks thank please
+wie wat waar welke welk hoe werkt werken aan over van het een de en met naar voor sinds door onderzoek onderzoekers
+publiceert gepubliceerd samen samenwerking partners instituut""".split())   # incl. common Dutch question words
+
+
+def _topic_words(db, question, countries=()):
+    """The subject words of a question: no question words, years, country names or names of CML people."""
+    low = question.lower()
+    for name in countries:
+        low = low.replace(name, " ")
+    names = set()
+    for r in db.execute("SELECT name FROM people"):
+        names.update(unicodedata.normalize("NFKD", r["name"]).encode("ascii", "ignore").decode().lower().split())
+    words = [w for w in re.findall(r"[a-z][a-z\-]*", low) if w not in STOP and w not in NOT_TOPIC and len(w) > 2]
+    return [w for w in dict.fromkeys(words) if w not in names]
+
+
+def _years(rows):
+    ys = sorted(r["year"] for r in rows if r["year"])
+    return f"{ys[0]}–{ys[-1]}" if ys else "years unknown"
+
+
+def question_kind(db, question, person_id=None):
+    """topic / person / collaboration: decides the answer format and which facts are computed."""
+    low = " " + question.lower() + " "
+    countries = [n for n in _countries() if f" {n} " in low or f" {n}?" in low or f" {n}," in low]
+    if countries or re.search(r"partner|collaborat|work(s|ing)? with|institution|abroad|international", low):
+        return "collaboration", countries
+    people = ([person_id] if person_id else []) + _mentioned_people(db, question)
+    if people and not _topic_words(db, question):
+        return "person", countries
+    return ("topic" if _topic_words(db, question) else "other"), countries
+
+
+def _supervision(db, pid):
+    """Current and former PhD candidates listed on the person's staff page; None if the database has no such lists."""
+    try:
+        if (db.execute("SELECT value FROM meta WHERE key = 'phd_lists'").fetchone() or ["no"])[0] != "yes":
+            return None
+        rows = db.execute("SELECT candidate, status FROM supervision WHERE supervisor_id = ? ORDER BY candidate", (pid,)).fetchall()
+    except sqlite3.Error:   # database from an older build_index.py
+        return None
+    return {"current": [r["candidate"] for r in rows if r["status"] == "current"],
+            "former": [r["candidate"] for r in rows if r["status"] == "former"]}
+
+
+def _supervision_text(db, pid, n_theses):
+    s = _supervision(db, pid)
+    theses = f"completed PhD theses in the Leiden repository with them as (co-)supervisor: {n_theses}"
+    if s is None:
+        return theses + "; current PhD candidates: not known (staff pages not read for this)"
+    cur = f"current PhD candidates listed on their staff page: {len(s['current'])}" + (f" ({', '.join(s['current'])})" if s["current"] else "")
+    former = f"former PhD candidates listed there: {len(s['former'])}"
+    return f"{theses}; {cur}; {former}"
+
+
+def year_range(question):
+    """'since 2022', 'after 2020', 'in 2023', 'between 2015 and 2020' -> (from_year, to_year)."""
+    q = question.lower()
+    if m := re.search(r"between (\d{4}) and (\d{4})|from (\d{4}) to (\d{4})", q):
+        a, b = [int(x) for x in m.groups() if x]
+        return a, b
+    if m := re.search(r"(?:since|after|from) (\d{4})", q):
+        return int(m.group(1)) + (1 if "after" in m.group(0) else 0), None
+    if m := re.search(r"(?:before|until|up to) (\d{4})", q):
+        return None, int(m.group(1)) - (1 if "before" in m.group(0) else 0)
+    if m := re.search(r"\bin (\d{4})\b", q):
+        return int(m.group(1)), int(m.group(1))
+    return None, None
+
+
+def facts(db, question, kind, countries=(), person_id=None):
+    """Counts from the database for this question, as text for the model. Everything here is computed, not estimated."""
+    lines = []
+    people = list(dict.fromkeys(([person_id] if person_id else []) + _mentioned_people(db, question)))
+    words = _topic_words(db, question, countries)
+    pfilter, pparams = "", []
+    if person_id:
+        pfilter, pparams = " AND p.id IN (SELECT paper_id FROM authorship WHERE person_id = ?)", [person_id]
+    y0, y1 = year_range(question)
+    if y0:
+        pfilter += " AND p.year >= ?"; pparams.append(y0)
+    if y1:
+        pfilter += " AND p.year <= ?"; pparams.append(y1)
+    span = f" ({'from ' + str(y0) if y0 else ''}{' ' if y0 and y1 else ''}{'up to ' + str(y1) if y1 else ''})" if y0 or y1 else ""
+    topic_ids = []
+    if words and kind != "person":
+        strict = " AND ".join(f'"{w}"' for w in words)
+        docs = db.execute(f"""SELECT p.id, p.year, p.kind, p.fulltext FROM papers_fts f JOIN papers p ON p.id = f.id
+                              WHERE papers_fts MATCH ?{pfilter}""", [f"{{title abstract keywords}} : ({strict})"] + pparams).fetchall()
+        anywhere = {r[0] for r in db.execute(f"""SELECT DISTINCT s.paper_id FROM passages_fts f JOIN passages s ON s.id = f.rowid
+                            JOIN papers p ON p.id = s.paper_id WHERE passages_fts MATCH ?{pfilter}""", [strict] + pparams)}
+        ft = len(anywhere | {d["id"] for d in docs})
+        terms = ", ".join(f'"{w}"' for w in words) + span
+        topic_ids = [d["id"] for d in docs]
+        if docs:
+            n_th = sum(1 for d in docs if d["kind"] == "thesis")
+            recent = sum(1 for d in docs if (d["year"] or 0) >= date.today().year - 3)
+            lines.append(f"- Documents whose title, abstract or keywords contain all of {terms}: {len(docs)}"
+                         f" ({len(docs) - n_th} papers or reports, {n_th} PhD {'thesis' if n_th == 1 else 'theses'}), {_years(docs)}; {recent} in the last 3 years;"
+                         f" {sum(d['fulltext'] for d in docs)} of them with full text.")
+            ids = [d["id"] for d in docs]
+            mark = ",".join("?" * len(ids))
+            who = db.execute(f"""SELECT pe.name, pe.rank, pe.department, count(DISTINCT a.paper_id) n,
+                                        sum(a.position IN ('first', 'last', 'supervisor')) lead
+                                 FROM authorship a JOIN people pe ON pe.id = a.person_id WHERE a.paper_id IN ({mark})
+                                 GROUP BY pe.id ORDER BY n DESC, lead DESC LIMIT 8""", ids).fetchall()
+            if who:
+                lines.append("- CML researchers on most of these documents (number of documents; of which as first or last "
+                             "author or thesis supervisor): " + "; ".join(
+                    f"{w['name']} ({w['rank'] or 'staff'}): {w['n']}; {w['lead']}" for w in who) + ".")
+        else:
+            lines.append(f"- No document has all of {terms} in its title, abstract or keywords.")
+        lines.append(f"- Documents that contain all of {terms} anywhere in the searchable text (including full texts): {ft}.")
+    for pid in people[:2]:
+        r = db.execute("SELECT * FROM people WHERE id = ?", (pid,)).fetchone()
+        if not r:
+            continue
+        docs = db.execute("""SELECT p.year, p.kind, a.position FROM authorship a JOIN papers p ON p.id = a.paper_id
+                             WHERE a.person_id = ?""", (pid,)).fetchall()
+        own = [d for d in docs if d["position"] not in ("supervisor", "co-supervisor")]
+        sup = [d for d in docs if d["position"] in ("supervisor", "co-supervisor")]
+        lead = sum(1 for d in own if d["position"] in ("first", "last"))
+        lines.append(f"- {r['name']} ({r['rank'] or 'staff'}, {r['department'] or 'department unknown'}): {len(own)} documents in the "
+                     f"database, {_years(own)}; first or last author on {lead}; " + _supervision_text(db, pid, len(sup)) + ".")
+    if kind == "collaboration":
+        ccs = list(dict.fromkeys(_countries()[c] for c in countries))
+        cname = {_countries()[c]: c.title() for c in countries}
+        for cc in ccs[:2] or [None]:
+            where, params = ["1"], []
+            if cc:
+                where.append("pa.country = ?"); params.append(cc)
+            if person_id:
+                where.append("pa.paper_id IN (SELECT paper_id FROM authorship WHERE person_id = ?)"); params.append(person_id)
+            if words:   # partners on the documents about the topic of the question
+                where.append(f"pa.paper_id IN ({','.join('?' * len(topic_ids))})" if topic_ids else "0"); params += topic_ids
+            if y0:
+                where.append("p.year >= ?"); params.append(y0)
+            if y1:
+                where.append("p.year <= ?"); params.append(y1)
+            w = " AND ".join(where)
+            base = f"FROM partners pa JOIN papers p ON p.id = pa.paper_id WHERE {w}"
+            n = db.execute(f"SELECT count(DISTINCT pa.paper_id), count(DISTINCT pa.institution), min(p.year), max(p.year) {base}", params).fetchone()
+            label = (f"with partners in {cname[cc]} ({cc})" if cc else "with external partners") + (" on the documents above" if words else "") + span
+            if not n[0]:
+                lines.append(f"- Joint papers {label}: none found.")
+                continue
+            top = db.execute(f"SELECT pa.institution, pa.country, count(DISTINCT pa.paper_id) k {base} GROUP BY pa.institution ORDER BY k DESC LIMIT 8", params).fetchall()
+            who = db.execute(f"""SELECT pe.name, count(DISTINCT pa.paper_id) k {base.replace('WHERE', 'JOIN authorship a ON a.paper_id = pa.paper_id JOIN people pe ON pe.id = a.person_id WHERE', 1)}
+                                 GROUP BY pe.id ORDER BY k DESC LIMIT 8""", params).fetchall()
+            lines.append(f"- Joint papers {label}: {n[0]}, with {n[1]} different institutions, {n[2]}–{n[3]}. "
+                         "Most frequent partners (joint papers): " + "; ".join(f"{t['institution']} ({t['country']}): {t['k']}" for t in top)
+                         + ". CML researchers on these papers: " + "; ".join(f"{x['name']}: {x['k']}" for x in who) + ".")
+        lines.append("- Joint papers count only papers written at Leiden since 2010 with at most 50 authors.")
+    if not lines:
+        return ""
+    return ("## Facts computed from the database (exact counts: use these, never estimate other counts)\n"
+            + "\n".join(lines))
 
 
 def gather(db, messages, person_id=None, on_step=None):
@@ -659,27 +904,39 @@ def gather(db, messages, person_id=None, on_step=None):
         run("collaborations", country=cc)
     if not ccs and re.search(r"partner|collaborat|work(s|ing)? with|institution|abroad|international", low):
         run("collaborations")
+    y0, y1 = year_range(query)
+    query = re.sub(r"\b(?:19|20)\d{2}\b", " ", query)   # years filter the search instead of being search words
     topical = fts_query(query) is not None
     if topical and not person_id:
         run("find_experts", query=query, limit=8)
     if topical:
-        run("search_papers", query=query, limit=8)
+        run("search_papers", query=query, limit=8, **({"from_year": y0} if y0 else {}), **({"to_year": y1} if y1 else {}))
     return "\n\n".join(parts), steps
+
+
+def _framing(db, messages, person_id):
+    """Question kind, computed facts and the format to use, for the question being answered."""
+    users = [m["content"] for m in messages if m["role"] == "user"]
+    question = users[-1] if len(users[-1].split()) > 5 or len(users) < 2 else users[-2] + " " + users[-1]
+    kind, countries = question_kind(db, question, person_id)
+    return kind, facts(db, question, kind, countries, person_id)
 
 
 def _retrieve(db, messages, person_id, client, on_step):
     context, steps = gather(db, messages, person_id, on_step)
-    system = SYSTEM_RETRIEVE + _person_note(db, person_id, False)
+    kind, fact_text = _framing(db, messages, person_id)
+    system = SYSTEM_RETRIEVE + _person_note(db, person_id, False) + "\n\n" + format_rules(kind)
     history = [{"role": m["role"], "content": m["content"]} for m in messages[:-1]][-4:]
-    final = {"role": "user", "content": f"Search results:\n\n{context}\n\nQuestion: {messages[-1]['content']}"}
+    final = {"role": "user", "content": f"{fact_text}\n\nSearch results:\n\n{context}\n\nQuestion: {messages[-1]['content']}"}
     if PROVIDER == "anthropic":
         import anthropic
         client = client or anthropic.Anthropic()
-        resp = client.messages.create(model=MODEL, max_tokens=1800, system=system, messages=history + [final])
+        resp = client.messages.create(model=MODEL, max_tokens=1800, temperature=TEMPERATURE, system=system,
+                                      messages=history + [final])
         answer = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
     else:
         answer = _strip_thinking(_openai_chat([{"role": "system", "content": system}] + history + [final]).get("content"))
-    return answer, steps
+    return answer, steps, kind
 
 
 # ---------------------------------------------------------------- entry points
@@ -698,11 +955,11 @@ def ask(messages, person_id=None, db=None, client=None, on_step=None):
     Returns {"answer", "references": [paper records cited], "steps": [searches made], "model", "mode"}."""
     db = db or connect()
     if MODE == "retrieve":
-        answer, steps = _retrieve(db, messages, person_id, client, on_step)
+        answer, steps, kind = _retrieve(db, messages, person_id, client, on_step)
     elif PROVIDER == "anthropic":
-        answer, steps = _agent_anthropic(db, messages, person_id, client, on_step)
+        answer, steps, kind = _agent_anthropic(db, messages, person_id, client, on_step)
     else:
-        answer, steps = _agent_openai(db, messages, person_id, on_step)
+        answer, steps, kind = _agent_openai(db, messages, person_id, on_step)
     answer = _clean_citations(answer or "") or "I could not finish the search. Try a narrower question."
     refs = []
     for wid in dict.fromkeys(re.findall(r"\[([WH]\d+)\]", answer)):
@@ -712,7 +969,8 @@ def ask(messages, person_id=None, db=None, client=None, on_step=None):
         else:   # an id the model made up: drop the citation rather than show a broken reference
             answer = answer.replace(f" [{wid}]", "").replace(f"[{wid}]", "")
     model = MODEL or (_local_model or "local model")
-    return {"answer": answer, "references": refs, "steps": steps, "model": model, "mode": MODE, "provider": PROVIDER}
+    return {"answer": answer, "references": refs, "steps": steps, "model": model, "mode": MODE, "provider": PROVIDER,
+            "kind": kind}
 
 
 def status():
