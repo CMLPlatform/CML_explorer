@@ -1,27 +1,30 @@
 # Tag quality report
 
-227 people (from leiden_staff.json), 27 harmonized tags.
+228 people (from leiden_staff.json), 27 harmonized tags.
 
 ## People by position and department
 
 | Position | Industrial ecology | Environmental biology |
 |---|---|---|
 | Professors | 6 | 7 |
-| Associate & assistant professors | 21 | 16 |
-| Postdocs & researchers | 36 | 17 |
-| PhD candidates | 61 | 63 |
+| Associate & assistant professors | 20 | 16 |
+| Postdocs & researchers | 37 | 21 |
+| PhD candidates | 60 | 61 |
 
-## Department not on the profile (30)
+## Department not on the profile (35)
 
 - Koos Biesmeijer: Environmental biology (from co-authors)
 - Caitlin Black: Environmental biology (from keywords and bio)
 - Jan Boersema: Industrial ecology (from co-authors)
+- Catrin Böcher: Industrial ecology (from co-authors)
 - Federica Castino: Industrial ecology (from keywords and bio)
 - Amie Corbin: Environmental biology (from keywords and bio)
 - Stefano Cucurachi: Industrial ecology (from co-authors)
 - Nata Dovgalenok: Industrial ecology (from unknown (default))
+- Martijn van Engelenburg: Industrial ecology (from co-authors)
 - Nova Folkersma: Industrial ecology (from unknown (default))
-- Helias Udo de Haes: Environmental biology (from keywords and bio)
+- Marvin Groen: Environmental biology (from co-authors)
+- Carola Jongbloed: Industrial ecology (from unknown (default))
 - Nadine Kliffen: Industrial ecology (from unknown (default))
 - Ingeborg Kluts: Industrial ecology (from unknown (default))
 - Gijsbert Korevaar: Industrial ecology (from unknown (default))
@@ -29,7 +32,9 @@
 - Jan Macher: Environmental biology (from keywords and bio)
 - Amelie Müller: Industrial ecology (from co-authors)
 - Sander van Nielen: Industrial ecology (from co-authors)
+- Willie Peijnenburg: Environmental biology (from keywords and bio)
 - Martin van der Plas: Environmental biology (from co-authors)
+- Arthur Ronner: Environmental biology (from keywords and bio)
 - Laura Scherer: Industrial ecology (from co-authors)
 - Inge Schrijver: Environmental biology (from co-authors)
 - Mariana Gliesch Silva: Environmental biology (from keywords and bio)
@@ -48,29 +53,29 @@
 
 | Tag | People |
 |---|---|
-| Life cycle assessment | 61 |
+| Life cycle assessment | 60 |
 | Biodiversity & community ecology | 58 |
 | Circular economy & critical materials | 53 |
-| Climate, energy & decarbonisation | 53 |
+| Climate, energy & decarbonisation | 52 |
 | Modelling, scenarios & integrated assessment | 38 |
 | Material & substance flow analysis | 37 |
-| Sustainability assessment & indicators | 35 |
 | Data science, computing & AI | 35 |
-| Policy, economics & governance | 35 |
-| Water & aquatic systems | 33 |
-| Input-output analysis & footprints | 32 |
-| Food systems | 30 |
+| Sustainability assessment & indicators | 34 |
+| Policy, economics & governance | 34 |
+| Water & aquatic systems | 32 |
+| Input-output analysis & footprints | 31 |
+| Food systems | 28 |
 | Ecotoxicology & chemical pollution | 26 |
-| Conservation, invasion & resilience | 23 |
+| Conservation, invasion & resilience | 22 |
 | Earth system & global change | 21 |
 | Spatial analysis & GIS | 21 |
-| Land use & landscapes | 20 |
-| Plant & vegetation ecology | 20 |
+| Land use & landscapes | 19 |
+| Plant & vegetation ecology | 19 |
 | Ecosystem services & nature-based solutions | 19 |
 | Soil, fungi & microbes | 18 |
 | Built environment & mobility | 16 |
-| Animal & movement ecology | 15 |
-| Genetics & eDNA | 14 |
+| Genetics & eDNA | 15 |
+| Animal & movement ecology | 14 |
 | Wellbeing, sufficiency & post-growth | 12 |
 | Nutrients & biogeochemical cycles | 10 |
 | Urban nature & green infrastructure | 10 |
@@ -88,7 +93,7 @@
 
 - none
 
-## People with no harmonized tag (22)
+## People with no harmonized tag (24)
 
 - Emanuel Ricardo Bachinger
 - Nata Dovgalenok
@@ -96,7 +101,9 @@
 - Elena Ivars Folch
 - Nova Folkersma
 - Cédric Furrer
+- Klara Grünewald
 - Maaike van den Hil
+- Carola Jongbloed
 - Harsha Ramesh Kandackappalli
 - Harm Keidel
 - Exavery Kigosi
@@ -113,7 +120,7 @@
 - Karin Verspui
 - Lotte de Vries
 
-## People at the 6-tag cap (22): tags may have been truncated
+## People at the 6-tag cap (21): tags may have been truncated
 
 - Valerio Barbarossa
 - Berent Baris
@@ -133,7 +140,6 @@
 - Sebastian Richter
 - Oscar Rueda
 - Maarten Schrama
-- Oliver Taherzadeh
 - Md Faysal Tareq
 - Ranran Wang
 - Merlijn van Weerd
@@ -142,32 +148,35 @@
 
 | Theme | People |
 |---|---|
-| Biodiversity | 111 |
-| Resources | 106 |
-| Water | 50 |
-| Future food | 49 |
+| Biodiversity | 113 |
+| Resources | 105 |
+| Water | 49 |
+| Future food | 47 |
 | Urban | 37 |
 
 Manually assigned (see harmonize.CML_OVERRIDES): Arjan de Koning, Bernhard Steubing, Carlos Felipe Blanco Rocha, Ester van der Voet, Geert de Snoo, Hai Lin, Jan Boersema, José Mogollón, Koos Biesmeijer, Lena Kilian, Lotte de Vries, Marco Cinelli, Martina Vijver, Mingming Hu, Patrik Henriksson, Peter Berrill, Peter van Bodegom, Rita de Sousa e Silva, Stefano Merciai, Sónia Martins da Cunha, Tomer Fishman, Valerio Barbarossa
 
 ## Keyword harmonization
 
-499 raw keywords -> 386 canonical keywords.
+501 raw keywords -> 388 canonical keywords.
 
-## Keywords without a theme mapping (0): add them to harmonize.KEYWORD_THEMES
+## Keywords without a theme mapping (4): add them to harmonize.KEYWORD_THEMES
 
-- none
+- dna biomonitoring (1)
+- fate assessment (1)
+- inorganic chemistry (1)
+- organic chemistry (1)
 
 ## Spot-check sample (name, tags, original keywords)
 
 - **Jennifer Anderson** (PhD candidate): Biodiversity & community ecology, Earth system & global change, Food systems  |  biodiversity, environmental change, food systems, sustainable development
 - **Thijs Bosker** (Associate professor): Ecotoxicology & chemical pollution, Biodiversity & community ecology, Food systems, Water & aquatic systems  |  ecotoxicology, emerging contaminants, microplastics, multiple stressors, plastic pollution
-- **Sebastiaan Deetman** (Assistant professor): Climate, energy & decarbonisation, Life cycle assessment, Modelling, scenarios & integrated assessment  |  energy modeling, industrial ecology, life cycle assessment (lca)
-- **Cédric Furrer** (PhD candidate): -  |  
+- **Mona Delval** (PhD candidate): Life cycle assessment, Material & substance flow analysis, Water & aquatic systems  |  industrial ecology, life cycle assessment (lca), material flow analysis (mfa)
+- **Christina Galafton** (PhD candidate): Biodiversity & community ecology, Ecotoxicology & chemical pollution, Life cycle assessment  |  life cycle assessment (lca), plastic pollution, terrestrial ecosystems
 - **Mingming Hu** (Associate professor): Built environment & mobility, Material & substance flow analysis, Circular economy & critical materials, Life cycle assessment, Sustainability assessment & indicators, Urban nature & green infrastructure  |  building stock modelling, built environment sustainability, circular construction, dynamic material flow analysis (dmfa), green cities, life cycle sustainability analysis (lcsa), urban resilience
-- **Guusje Koorneef** (Assistant professor): Soil, fungi & microbes, Ecosystem services & nature-based solutions, Food systems, Nutrients & biogeochemical cycles  |  inter- and transdisciplinary, nature-based solutions, soil carbon cycle, soil health, sustainable agriculture, soil carbon cycle
-- **Yuanyuan Mao** (PhD candidate): Ecosystem services & nature-based solutions, Spatial analysis & GIS, Urban nature & green infrastructure  |  ecosystem services, human-nature interactions, nature-based solutions, spatial analysis, urban natural capital
-- **Adrien Perello-y-Bestard** (PhD candidate): Life cycle assessment, Data science, computing & AI, Material & substance flow analysis, Sustainability assessment & indicators  |  artificial intelligence, life cycle assessment (lca), material flow analysis (mfa), safe and sustainable-by-design (ssbd)
-- **Eva Sievers** (PhD candidate): Policy, economics & governance, Ecosystem services & nature-based solutions, Climate, energy & decarbonisation, Water & aquatic systems, Food systems  |  knowledge-to-action transfer, science-policy interface, social-ecological systems, transdisciplinary research, transformative change
-- **Marco Visser** (Assistant professor): Biodiversity & community ecology, Climate, energy & decarbonisation, Ecotoxicology & chemical pollution  |  
-- **Maarten van 't Zelfde** (Researcher): Spatial analysis & GIS, Data science, computing & AI, Biodiversity & community ecology  |  database management, gis, python, spatial analysis, species distribution modelling, urban studies, website management
+- **Arjan de Koning** (Assistant professor): Life cycle assessment, Climate, energy & decarbonisation, Ecotoxicology & chemical pollution, Input-output analysis & footprints  |  environmental chemistry, life cycle impact assessment (lcia)
+- **Ursula Cardenas Mamani** (Postdoc): Built environment & mobility, Material & substance flow analysis  |  
+- **Clara Payro** (PhD candidate): -  |  
+- **Yun Shao** (PhD candidate): Conservation, invasion & resilience, Genetics & eDNA, Biodiversity & community ecology  |  amphibian pathogens, biodiversity monitoring, environmental dna
+- **Martina Vijver** (Professor): Ecotoxicology & chemical pollution, Water & aquatic systems  |  ecotoxicology, metals, microplastics, nanoecotoxicology, pesticides
+- **Zihao Yuan** (PhD candidate): Modelling, scenarios & integrated assessment, Spatial analysis & GIS, Data science, computing & AI, Earth system & global change  |  aerosol retrievals, data assimilation, deep learning, inverse problem, remote sensing

@@ -486,7 +486,7 @@
   "name": "Jean-François Blanc",
   "rank": "Researcher",
   "position": "Postdocs & researchers",
-  "department": "Industrial ecology",
+  "department": "Environmental biology",
   "department_basis": "profile",
   "cml_themes": [
    "Water",
@@ -765,10 +765,10 @@
  {
   "id": "catrin-bocher",
   "name": "Catrin Böcher",
-  "rank": "PhD candidate",
-  "position": "PhD candidates",
+  "rank": "Researcher",
+  "position": "Postdocs & researchers",
   "department": "Industrial ecology",
-  "department_basis": "profile",
+  "department_basis": "co-authors",
   "cml_themes": [
    "Resources",
    "Urban"
@@ -939,31 +939,6 @@
   "summary": "Federica Castino is a Lecturer in Sustainability and Environmental Sciences. With a background in Climate Physics, she obtained her PhD from the Aerospace Engineering Faculty of TU Delft. Her research focuses on the potential of optimizing aircraft trajectories to reduce the climate impact of aviation, including effects from CO2, NOx, and contrails. Before joining TU Delft as a doctoral candidate, she obtained her BSc in Physics from the University of Turin (Italy) and her MSc in Climate Physics from Utrecht University. Federica is now teaching in the CML programs of Science for Sustainable Societies and Industrial Ecology.",
   "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/federica-castino",
   "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/c/castino-frederica-cml.png/castino-frederica-cml.png/d200x250",
-  "orcid": "",
-  "projects": []
- },
- {
-  "id": "evelien-castrop",
-  "name": "Evelien Castrop",
-  "rank": "PhD candidate",
-  "position": "PhD candidates",
-  "department": "Environmental biology",
-  "department_basis": "profile",
-  "cml_themes": [
-   "Biodiversity",
-   "Water"
-  ],
-  "tags": [
-   "Ecotoxicology & chemical pollution",
-   "Plant & vegetation ecology",
-   "Biodiversity & community ecology",
-   "Conservation, invasion & resilience",
-   "Water & aquatic systems"
-  ],
-  "keywords": [],
-  "summary": "Evelien is a graduate in hydrology from Wageningen University. During her bachelor's program, she pursued a minor in Arctic geophysics and meteorology. Her master's studies led her to specialize in the interaction between ecology and hydrology. Her thesis focused on macroplastic in rivers and its interaction with invasive aquatic plant species. After graduating, she worked as a consultant, expanding her expertise. Currently, she is actively involved in the BioClock project, where she focuses on the theme of light pollution and its impact on our environment, with a specific emphasis on the role of plants.",
-  "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/evelien-castrop",
-  "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/c/castrop-evelien.jpg/castrop-evelien.jpg/d200x250",
   "orcid": "",
   "projects": []
  },
@@ -1629,10 +1604,10 @@
  {
   "id": "martijn-van-engelenburg",
   "name": "Martijn van Engelenburg",
-  "rank": "PhD candidate",
-  "position": "PhD candidates",
+  "rank": "Researcher",
+  "position": "Postdocs & researchers",
   "department": "Industrial ecology",
-  "department_basis": "profile",
+  "department_basis": "co-authors",
   "cml_themes": [
    "Resources",
    "Urban"
@@ -2093,12 +2068,39 @@
   "projects": []
  },
  {
-  "id": "marvin-groen",
-  "name": "Marvin Groen",
-  "rank": "PhD candidate",
-  "position": "PhD candidates",
+  "id": "kevin-groen",
+  "name": "Kevin Groen",
+  "rank": "Postdoc",
+  "position": "Postdocs & researchers",
   "department": "Environmental biology",
   "department_basis": "profile",
+  "cml_themes": [
+   "Biodiversity"
+  ],
+  "tags": [
+   "Biodiversity & community ecology",
+   "Conservation, invasion & resilience",
+   "Genetics & eDNA"
+  ],
+  "keywords": [
+   "biodiversity",
+   "conservation biology",
+   "dna biomonitoring",
+   "molecular biology"
+  ],
+  "summary": "Kevin Groen is a PhD candidate at the CML focussing on unraveling the effect of human impacts on predator-prey interactions, using quantitative diet (DNA) analyses. Kevin Groen has a B.Sc. degree in Life Science & Technology from the Technical University of Delft and Leiden University with a chemistry minor from Glasgow University. Furthermore, he holds an MSc degree in Biology, specializing in the field of conservation biology and ecology, from Leiden University. His first M.Sc. research project, at the Institute of Environmental Sciences, Leiden, focused on linking bee distribution to landscape configuration using GIS, for which he was awarded the Stans prize in 2015. The second research project he conducted took place in the Indian part of the Himalaya (Ladakh), in collaboration with Wageningen University and the Snow Leopard Conservancy India Trust. Where he surveyed macroinvertebrates and bird diversity along a high altitudinal gradient, to determine the food availability for birds using the Central Asian flyway. At the start of 2017, Kevin also worked as a research assistant to update the Gene technology practical at the Leiden Institute of Chemistry. Kevin’s Ph.D. at the CML will focus on unraveling the effect of human impacts on predator-prey interactions, using quantitative diet (DNA) analyses. Jeremy A. Miller, Menno Schilthuizen, Jennie Lilliendahl Burmester, Lot van der Graaf, Vincent Merckx, Merlijn Jocqué, Paul Joseph Antonius Kessler, Tom Maurice Fayle, Thijmen Breeschoten, Regi Broeren, Roderick Bouman, Wan-Ji Chua, Frida Feijen, Tanita Fermont, Kevin Groen, Marvin Groen, Nicolaas Johannes Cornelis Kil, Henrica Allegonda de Laat, Michelangelo Sergio Moerland, Carole Moncoquet, Elisa Panjang, Amelia Joyce Philip, Rebecca Roca-Eriksen, Bastiaan Rooduijn, Marit van Santen, Violet Swakman, Meaghan N. Evans, Luke J. Evans, Kieran Love, Sarah H Joscelyne, Anya Victoria Tober, Hannah F. Wilson, Laurentius N. Ambu, Benoit Goossens (2014). Dispatch from the field: ecology of ground-web-building spiders with description of a new species (Araneae, Symphytognathidae). Biodiversity Data Journal, (2), e1076. Advance online publication.",
+  "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/kevin-groen",
+  "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/g/kevin_groen_200_250.jpg/kevin_groen_200_250.jpg/d200x250",
+  "orcid": "0000-0001-6049-6325",
+  "projects": []
+ },
+ {
+  "id": "marvin-groen",
+  "name": "Marvin Groen",
+  "rank": "Researcher",
+  "position": "Postdocs & researchers",
+  "department": "Environmental biology",
+  "department_basis": "co-authors",
   "cml_themes": [
    "Biodiversity"
   ],
@@ -2146,6 +2148,24 @@
   "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/sebastiaan-grosscurt",
   "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/g/sebastiaan_grosscurt_cml.png/sebastiaan_grosscurt_cml.png/d200x250",
   "orcid": "0000-0001-6592-8182",
+  "projects": []
+ },
+ {
+  "id": "klara-grunewald",
+  "name": "Klara Grünewald",
+  "rank": "PhD candidate",
+  "position": "PhD candidates",
+  "department": "Industrial ecology",
+  "department_basis": "profile",
+  "cml_themes": [
+   "Biodiversity"
+  ],
+  "tags": [],
+  "keywords": [],
+  "summary": "",
+  "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/klara-grunewald",
+  "photo_url": "https://www.universiteitleiden.nl/en/design-1.0/assets/images/no-photo.jpg",
+  "orcid": "",
   "projects": []
  },
  {
@@ -2241,33 +2261,6 @@
   "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/sterre-ter-haar",
   "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/h/haar-sterre-ter-cml.png/haar-sterre-ter-cml.png/d200x250",
   "orcid": "0009-0003-1355-8978",
-  "projects": []
- },
- {
-  "id": "helias-udo-de-haes",
-  "name": "Helias Udo de Haes",
-  "rank": "Professor emeritus",
-  "position": "Professors",
-  "department": "Environmental biology",
-  "department_basis": "keywords and bio",
-  "cml_themes": [
-   "Biodiversity",
-   "Future food"
-  ],
-  "tags": [
-   "Life cycle assessment",
-   "Animal & movement ecology",
-   "Conservation, invasion & resilience",
-   "Biodiversity & community ecology",
-   "Food systems"
-  ],
-  "keywords": [
-   "life cycle assessment"
-  ],
-  "summary": "Prof. Helias A. Udo de Haes graduated in 1968 in biology at Leiden University. He performed his PhD research in the Max Planck Institut für Verhaltensphysiologie, in Seewiesen, Germany. After some years at the Technical University in Delft he joined the new department on Environmental Biology at Leiden University. In 1978 he founded CML as an interfacultary institute at the same university, of which he became the first director. In 1986 he was appointed as professor in environmental sciences. Since the beginning of the eighties research regarding the development of tools for environmental systems analysis came on the agenda of the institute, in particular Life Cycle Assessment (LCA) and Substance Flow Analysis (SFA). Personally he has been very active in the field of LCA, mainly at an international level. For many years he has been chairman of the LCA Steering Committee of SETAC-Europe. Since 1995 he has contributed to the standardization of LCA under ISO. He took the initiative for the establishment of the UNEP/SETAC Life Cycle Initiative for identifying best available practice in Life Cycle Assessment and Life Cycle Management, of which he has been the first director. In October 2006 he retired as scientific director. He is now active in the field of sustainability certification of natural resources. He is chairman of the Dutch Timber Procurement Assessment Committee and of the CEN Technical Committee 383 on biomass for energy applications.",
-  "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/helias-udo-de-haes",
-  "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/u/helias_udo_de_haes_200_250.jpg/helias_udo_de_haes_200_250.jpg/d200x250",
-  "orcid": "",
   "projects": []
  },
  {
@@ -2772,6 +2765,24 @@
   "summary": "Xinpeng became a PhD candidate at the Industrial Ecology department of CML in October 2022, whose research interest lies primarily on land and food system sustainability. Xinpeng received his MSc degree in Center for Agricultural Resources Research, Chinese Academy of Sciences (CARR, CAS). During his master period, Xinpeng focused on the nitrogen management of crop-livestock system, especially from the perspective of spatial optimization. Combining material flow analysis and multi-indicator evaluation (based on DPSIR and SDGs frameworks), Xinpeng and his colleagues depicted a sustainable livestock production pattern in China. Xinpeng’s preliminary research topic is to find pathways to achieve a sustainable food system in China.",
   "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/xinpeng-jin",
   "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/x/xinpeng-jin-cml.jpg/xinpeng-jin-cml.jpg/d200x250",
+  "orcid": "",
+  "projects": []
+ },
+ {
+  "id": "carola-jongbloed",
+  "name": "Carola Jongbloed",
+  "rank": "Researcher",
+  "position": "Postdocs & researchers",
+  "department": "Industrial ecology",
+  "department_basis": "unknown (default)",
+  "cml_themes": [
+   "Biodiversity"
+  ],
+  "tags": [],
+  "keywords": [],
+  "summary": "",
+  "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/carola-jongbloed",
+  "photo_url": "https://www.universiteitleiden.nl/en/design-1.0/assets/images/no-photo.jpg",
   "orcid": "",
   "projects": []
  },
@@ -4297,6 +4308,35 @@
   "projects": []
  },
  {
+  "id": "willie-peijnenburg",
+  "name": "Willie Peijnenburg",
+  "rank": "Professor emeritus",
+  "position": "Professors",
+  "department": "Environmental biology",
+  "department_basis": "keywords and bio",
+  "cml_themes": [
+   "Biodiversity"
+  ],
+  "tags": [
+   "Ecotoxicology & chemical pollution",
+   "Biodiversity & community ecology"
+  ],
+  "keywords": [
+   "biodiversity",
+   "ecotoxicology",
+   "environmental risk assessment",
+   "fate assessment",
+   "inorganic chemistry",
+   "nanotoxicology",
+   "organic chemistry"
+  ],
+  "summary": "Willie Peijnenburg graduated in 1984 in organic chemistry from Eindhoven University of Technology. In 1988 he received his PhD for the thesis entitled “An Experimental and Quantumchemical Study on the Mechanism and Stereochemistry of Photochemical [1,3] Sigmatropic Shifts”. Following completion of the Ph.D. thesis, he started a career at the Dutch National Institute for Public Health and the Environment (RIVM), and now holds the position of Project Manager/Scientific coordinator at the Laboratory for Ecological Risk Assessment. His main research interests are related to developing predictive models to assess the fate and effects of classical and emerging chemicals in the environment, and the assessment of the mutual impact of chemical and non-chemical stressors on ecosystem sustainability. At CML he holds the Research Chair “Environmental Toxicology and Biodiversity”. Within this newly established chair, the focus is on studying the actual impacts of interactions of chemical and non-chemical stressors (like climate change, changing land use, emission of emerging chemicals) on biodiversity.",
+  "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/willie-peijnenburg",
+  "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/p/w.-peijnenburg-cml-200.jpg/w.-peijnenburg-cml-200.jpg/d200x250",
+  "orcid": "0000-0003-2958-9149",
+  "projects": []
+ },
+ {
   "id": "adrien-perello-y-bestard",
   "name": "Adrien Perello-y-Bestard",
   "rank": "PhD candidate",
@@ -4656,8 +4696,8 @@
   "name": "Arthur Ronner",
   "rank": "Researcher",
   "position": "Postdocs & researchers",
-  "department": "Industrial ecology",
-  "department_basis": "profile",
+  "department": "Environmental biology",
+  "department_basis": "keywords and bio",
   "cml_themes": [
    "Water"
   ],
@@ -5240,38 +5280,6 @@
   "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/nuno-de-mesquita-cesar-de-sa",
   "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/m/de-mesquita-cesar-de-sa-nuno-cml.jpg/de-mesquita-cesar-de-sa-nuno-cml.jpg/d200x250",
   "orcid": "0000-0001-7035-5913",
-  "projects": []
- },
- {
-  "id": "oliver-taherzadeh",
-  "name": "Oliver Taherzadeh",
-  "rank": "Assistant professor",
-  "position": "Associate & assistant professors",
-  "department": "Industrial ecology",
-  "department_basis": "profile",
-  "cml_themes": [
-   "Future food",
-   "Resources"
-  ],
-  "tags": [
-   "Food systems",
-   "Input-output analysis & footprints",
-   "Climate, energy & decarbonisation",
-   "Land use & landscapes",
-   "Policy, economics & governance",
-   "Sustainability assessment & indicators"
-  ],
-  "keywords": [
-   "environmental footprints",
-   "global food trade",
-   "post-growth",
-   "sustainable food systems",
-   "water-energy-land system"
-  ],
-  "summary": "Oli is an environmental economist studying the sustainability of global food systems with a focus on transitions of diets, food trade, and farmer livelihoods. After working as a researcher at the Stockholm Environment Institute, I completed my PhD at Cambridge University on a Vice-Chancellor’s scholarship, investigating resource insecurity of global supply chains. After completing my PhD, I worked in Kyoto as a Senior Researcher at the Research Institute for Humanity and Nature, advancing environmental footprint assessment of diets, households, and global food systems. I teach the Socio-Economic Policy Evaluation course of the BSc Sustainable Societies programme and lecture on macroeconomic footprinting methods. My current research integrates global food system models with microdata on consumers, farmers, and food companies to assess their roles in sustainable food transitions. I coordinate this work within the Horizon Europe GreenGrocer project, development of MATILDA (Micro-Macro Assessment Tool to Identify Low-impact Dietary Actions), and actor-level modelling of farming systems. My work has been featured in the UN FAO 2025 State of Food and Agriculture report, media outlets (The Guardian, The Ecologist, The Conversation), PNAS, Nature Food, Nature Sustainability, Global Environmental Change, and Environmental Research Letters. I have also contributed to several expert consultations (UNEP, OECD and Defra) on applying environmental data to sustainability policy.",
-  "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/oliver-taherzadeh",
-  "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/t/taherzade-oliver-cml.jpg/taherzade-oliver-cml.jpg/d200x250",
-  "orcid": "0000-0001-6144-9483",
   "projects": []
  },
  {

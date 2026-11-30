@@ -1,29 +1,5 @@
 [
  {
-  "name": "Abbas Abbas Al-Fartousy",
-  "title": "Internship Labs",
-  "list_role": "Internship Labs",
-  "rank": "Support staff",
-  "field": "",
-  "keywords": [],
-  "organisation": [
-   "Science",
-   "Institute of Environmental Sciences (CML)",
-   "Department of Environmental Biology"
-  ],
-  "summary": "",
-  "projects": [],
-  "photo_url": "https://www.universiteitleiden.nl/en/design-1.0/assets/images/no-photo.jpg",
-  "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/abbas-abbas-al-fartousy",
-  "orcid": "",
-  "units": [
-   [
-    "CML",
-    "CML General"
-   ]
-  ]
- },
- {
   "name": "Jennifer Anderson",
   "title": "PhD candidate",
   "list_role": "PhD candidate",
@@ -55,7 +31,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Bernardo Antunes",
@@ -84,7 +62,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Thomas Arblaster",
@@ -118,7 +98,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Isabel Siles Asaff",
@@ -147,7 +129,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Shiza Aslam",
@@ -178,7 +162,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Emanuel Ricardo Bachinger",
@@ -202,7 +188,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Surendra Balraadjsing",
@@ -231,7 +219,9 @@
     "CML",
     "Ecotoxicology HGL"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Valerio Barbarossa",
@@ -263,6 +253,34 @@
     "CML",
     "Industriële Ecologie"
    ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Mariana Braz Pires",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/mariana-braz-pires"
+   },
+   {
+    "name": "Jonas Klimt",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/jonas-klimt"
+   },
+   {
+    "name": "Emilio Solis Sanchez",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/emilio-solis-sanchez"
+   },
+   {
+    "name": "Kristie Tjokro",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/kristie-tjokro"
+   },
+   {
+    "name": "Harmjan de Vries",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/harmjan-de-vries"
+   }
+  ],
+  "former_phd_candidates": [
+   {
+    "name": "Pengxuan Xie",
+    "url": "https://hdl.handle.net/1887/4300763"
+   }
   ]
  },
  {
@@ -292,7 +310,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Henrik Barmentlo",
@@ -330,6 +350,34 @@
     "CML",
     "Environmental Biology"
    ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Annetrude Boeije",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/annetrude-boeije"
+   },
+   {
+    "name": "Daniëlle van der Burg",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/danielle-van-der-burg"
+   },
+   {
+    "name": "Marvin Groen",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/marvin-groen"
+   },
+   {
+    "name": "Sebastiaan Grosscurt",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/sebastiaan-grosscurt"
+   },
+   {
+    "name": "Philipp Kropf",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/philipp-kropf"
+   }
+  ],
+  "former_phd_candidates": [
+   {
+    "name": "Sofie Rasmussen",
+    "url": "https://hdl.handle.net/1887/4303284"
+   }
   ]
  },
  {
@@ -360,7 +408,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Rebecca Belfiore",
@@ -389,7 +439,9 @@
     "CML",
     "Industrial Ecology HGL"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Paula van den Berg",
@@ -416,7 +468,9 @@
     "CML",
     "CML Education"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Peter Berrill",
@@ -457,7 +511,26 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Shiza Aslam",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/shiza-aslam"
+   },
+   {
+    "name": "Martijn van Engelenburg",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/martijn-van-engelenburg"
+   },
+   {
+    "name": "Md Faysal Tareq",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/md-faysal-tareq"
+   },
+   {
+    "name": "Han Yu",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/han-yu"
+   }
+  ],
+  "former_phd_candidates": []
  },
  {
   "name": "Shashank Bhardwaj",
@@ -487,7 +560,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Koos Biesmeijer",
@@ -511,6 +586,21 @@
     "CML",
     "CML General"
    ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": [
+   {
+    "name": "Merijn Moens",
+    "url": "https://scholar.google.com/citations?user=mphbM5MAAAAJ&hl=en"
+   },
+   {
+    "name": "Kaixuan Pan",
+    "url": "https://hdl.handle.net/1887/3619129"
+   },
+   {
+    "name": "Aleksandra Gogaladze",
+    "url": "https://scholarlypublications.universiteitleiden.nl/handle/1887/3245837?solr_nav%5Bid%5D=41978e050bcebf890005&solr_nav%5Bpage%5D=0&solr_nav%5Boffset%5D=0"
+   }
   ]
  },
  {
@@ -540,14 +630,16 @@
     "CML",
     "CML Education"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Jean-François Blanc",
   "title": "Guest researcher",
   "list_role": "Guest researcher",
   "rank": "Researcher",
-  "field": "industrial_ecology",
+  "field": "environmental_biology",
   "keywords": [],
   "organisation": [
    "Science",
@@ -563,12 +655,10 @@
    [
     "CML",
     "Environmental Biology"
-   ],
-   [
-    "CML",
-    "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Elise Blondel",
@@ -591,7 +681,9 @@
     "CML",
     "Leiden-Delft-Erasmus"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Bo Bode",
@@ -615,7 +707,9 @@
     "CML",
     "CML General"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Peter van Bodegom",
@@ -667,6 +761,202 @@
     "CML",
     "Environmental Biology"
    ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Jennifer Anderson",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/jennifer-anderson"
+   },
+   {
+    "name": "Jill den Boer",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/jill-den-boer"
+   },
+   {
+    "name": "Tressia Chikodza",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/tressia-chikodza"
+   },
+   {
+    "name": "Amie Corbin",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/amie-corbin"
+   },
+   {
+    "name": "Nuno De Mesquita César de Sá",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/nuno-de-mesquita-cesar-de-sa"
+   },
+   {
+    "name": "Emilie Didaskalou",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/emilie-didaskalou"
+   },
+   {
+    "name": "Eman Elbadry",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/eman-elbadry"
+   },
+   {
+    "name": "Joseph Gent",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/joseph-gent"
+   },
+   {
+    "name": "Haye Geukes",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/haye-geukes"
+   },
+   {
+    "name": "Marvin Groen",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/marvin-groen"
+   },
+   {
+    "name": "Sterre ter Haar",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/sterre-ter-haar"
+   },
+   {
+    "name": "Kaushar Kagzi",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/kaushar-kagzi"
+   },
+   {
+    "name": "Exavery Kigosi",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/exavery-kigosi"
+   },
+   {
+    "name": "Alp Kuvrag",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/alp-kuvrag"
+   },
+   {
+    "name": "Chengyi Liu",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/chengyi-liu"
+   },
+   {
+    "name": "Yuanyuan Mao",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/yuanyuan-mao"
+   },
+   {
+    "name": "Matana NG'Weli",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/matana-ngweli"
+   },
+   {
+    "name": "Manuela Rueda Trujillo",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/manuela-rueda-trujillo"
+   },
+   {
+    "name": "Sekar Sekar Mira Cahyopeni",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/sekar-sekar-mira-cahyopeni"
+   },
+   {
+    "name": "Yun Shao",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/yun-shao"
+   },
+   {
+    "name": "Isabel Siles Asaff",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/isabel-siles-asaff"
+   },
+   {
+    "name": "Peng Sun",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/peng-sun"
+   },
+   {
+    "name": "Erdem Kerem Tiras",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/erdem-kerem-tiras"
+   }
+  ],
+  "former_phd_candidates": [
+   {
+    "name": "Meng Li",
+    "url": "https://hdl.handle.net/1887/5004300"
+   },
+   {
+    "name": "Haye Geukes",
+    "url": "https://hdl.handle.net/1887/5004552"
+   },
+   {
+    "name": "Laurens Arp",
+    "url": "https://hdl.handle.net/1887/4306907"
+   },
+   {
+    "name": "Ruiqi Wang",
+    "url": "https://hdl.handle.net/1887/4304992"
+   },
+   {
+    "name": "Louie Krol",
+    "url": "https://www.researchgate.net/profile/Louie-Krol"
+   },
+   {
+    "name": "Anugrah Aditya Budiarsa",
+    "url": "https://scholar.google.com/citations?user=Y7klP-gAAAAJ&hl=en"
+   },
+   {
+    "name": "Sam P. Boerlijst",
+    "url": "https://hdl.handle.net/1887/4198436"
+   },
+   {
+    "name": "Joeri Morpurgo",
+    "url": "https://www.researchgate.net/profile/Joeri-Morpurgo"
+   },
+   {
+    "name": "Sam Boerlijst",
+    "url": "https://scholar.google.com/citations?user=JAHXTMQAAAAJ&hl=en"
+   },
+   {
+    "name": "Kevin Groen",
+    "url": "https://orcid.org/0000-0001-6049-6325"
+   },
+   {
+    "name": "Dirk Jan Kok",
+    "url": "https://www.researchgate.net/profile/Dirk-Jan-Kok"
+   },
+   {
+    "name": "Weilin Huang",
+    "url": "https://www.researchgate.net/profile/Weilin-Huang-5"
+   },
+   {
+    "name": "Wen Wen",
+    "url": "https://www.researchgate.net/profile/Wen-Wen-93"
+   },
+   {
+    "name": "Jinhui Zhou",
+    "url": "https://www.researchgate.net/profile/Jinhui-Zhou-2"
+   },
+   {
+    "name": "Elizabeth Migoni Alejandre",
+    "url": "https://www.researchgate.net/profile/Elizabeth-Migoni-Alejandre"
+   },
+   {
+    "name": "Ozan Çiftçi",
+    "url": "https://hdl.handle.net/1887/3643932"
+   },
+   {
+    "name": "Elizabeth Migoni Alejandre",
+    "url": "https://hdl.handle.net/1887/3643103"
+   },
+   {
+    "name": "Beilun Zhao",
+    "url": "https://hdl.handle.net/1887/3505684"
+   },
+   {
+    "name": "Milagros Barceló",
+    "url": "https://scholarlypublications.universiteitleiden.nl/handle/1887/3484258?solr_nav%5Bid%5D=31d957ad62ef9b6980c4&solr_nav%5Bpage%5D=0&solr_nav%5Boffset%5D=0"
+   },
+   {
+    "name": "Henrik Barmentlo",
+    "url": "https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwjVorKkjf7sAhUQDewKHV80C-oQFjADegQIBxAC&url=https%3A%2F%2Fopenaccess.leidenuniv.nl%2Fhandle%2F1887%2F138079&usg=AOvVaw069nI79a5drZPLwn0P6AY1"
+   },
+   {
+    "name": "Yingjie Pan",
+    "url": "https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwiJ_bHzjf7sAhXB2aQKHVS6BjkQFjADegQICxAC&url=https%3A%2F%2Fopenaccess.leidenuniv.nl%2Fbitstream%2Fhandle%2F1887%2F136753%2F01.pdf%3Fsequence%3D4&usg=AOvVaw1d-AT3FmTPt-V1z_0VOHPA"
+   },
+   {
+    "name": "Johanna Schild",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/81788"
+   },
+   {
+    "name": "Alice Horton",
+    "url": "https://scholarlypublications.universiteitleiden.nl/handle/1887/81582"
+   },
+   {
+    "name": "Sofia I. Fernandes Gomes",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/66667"
+   },
+   {
+    "name": "Chimere Ohajinwa",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/66320"
+   }
   ]
  },
  {
@@ -697,7 +987,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Bertram de Boer",
@@ -727,7 +1019,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Jill den Boer",
@@ -760,7 +1054,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Jan Boersema",
@@ -794,7 +1090,9 @@
     "Faculty of Science",
     "Institute of Environmental Sciences"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Kiki Boomgaard",
@@ -818,7 +1116,9 @@
     "CML",
     "CML Education"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Suzanne van den Bosch",
@@ -846,7 +1146,9 @@
     "CML",
     "Leiden-Delft-Erasmus"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Thijs Bosker",
@@ -881,6 +1183,58 @@
     "CML",
     "Environmental Biology"
    ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Kunal Chaudhary",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/kunal-chaudhary"
+   },
+   {
+    "name": "Genesis Daquinan",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/genesis-daquinan"
+   },
+   {
+    "name": "Sebastiaan Grosscurt",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/sebastiaan-grosscurt"
+   },
+   {
+    "name": "Peiyan Qin",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/peiyan-qin"
+   },
+   {
+    "name": "Harsha Ramesh Kandackappalli",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/harsha-ramesh-kandackappalli"
+   },
+   {
+    "name": "Maximilian Simon",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/maximilian-simon"
+   },
+   {
+    "name": "Paul Vriend",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/paul-vriend"
+   },
+   {
+    "name": "Daniel Zumel Gete",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/daniel-zumel-gete"
+   }
+  ],
+  "former_phd_candidates": [
+   {
+    "name": "Sofie Rasmussen",
+    "url": "https://hdl.handle.net/1887/4303284"
+   },
+   {
+    "name": "Laura Zantis",
+    "url": "https://www.researchgate.net/profile/Laura-Zantis"
+   },
+   {
+    "name": "Qi Yu",
+    "url": "https://scholar.google.com/citations?user=O0lXUqYAAAAJ&hl=en"
+   },
+   {
+    "name": "Juan Wu",
+    "url": "https://scholar.google.com/citations?user=if2DgpIAAAAJ&hl=zh-CN"
+   }
   ]
  },
  {
@@ -910,7 +1264,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Daniëlle van der Burg",
@@ -939,14 +1295,16 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Catrin Böcher",
-  "title": "PhD candidate",
-  "list_role": "PhD candidate",
-  "rank": "PhD candidate",
-  "field": "industrial_ecology",
+  "title": "",
+  "list_role": "",
+  "rank": "Researcher",
+  "field": "",
   "keywords": [
    "construction and demolition materials",
    "material flow analysis (mfa)",
@@ -964,12 +1322,9 @@
   "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/bocher-catrin-cml.jpg/bocher-catrin-cml.jpg/d200x250",
   "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/catrin-bocher",
   "orcid": "",
-  "units": [
-   [
-    "CML",
-    "Industriële Ecologie"
-   ]
-  ]
+  "units": [],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Sekar Sekar Mira Cahyopeni",
@@ -993,7 +1348,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Hongyi Cai",
@@ -1023,7 +1380,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Stephanie Cap",
@@ -1052,7 +1411,9 @@
     "CML",
     "Industrial Ecology HGL"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Alessia Linares Capurro",
@@ -1076,7 +1437,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Angela Caredda",
@@ -1104,7 +1467,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Federica Castino",
@@ -1127,31 +1492,9 @@
     "CML",
     "CML Education"
    ]
-  ]
- },
- {
-  "name": "Evelien Castrop",
-  "title": "PhD candidate",
-  "list_role": "PhD candidate",
-  "rank": "PhD candidate",
-  "field": "environmental_biology",
-  "keywords": [],
-  "organisation": [
-   "Science",
-   "Institute of Environmental Sciences (CML)",
-   "Department of Environmental Biology"
   ],
-  "summary": "Evelien is a graduate in hydrology from Wageningen University. During her bachelor's program, she pursued a minor in Arctic geophysics and meteorology. Her master's studies led her to specialize in the interaction between ecology and hydrology. Her thesis focused on macroplastic in rivers and its interaction with invasive aquatic plant species. After graduating, she worked as a consultant, expanding her expertise. Currently, she is actively involved in the BioClock project, where she focuses on the theme of light pollution and its impact on our environment, with a specific emphasis on the role of plants.",
-  "projects": [],
-  "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/c/castrop-evelien.jpg/castrop-evelien.jpg/d200x250",
-  "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/evelien-castrop",
-  "orcid": "",
-  "units": [
-   [
-    "CML",
-    "Environmental Biology"
-   ]
-  ]
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Mohammed Chahim",
@@ -1175,7 +1518,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Kunal Chaudhary",
@@ -1203,7 +1548,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Tressia Chikodza",
@@ -1233,7 +1580,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Ellen Cieraad",
@@ -1265,7 +1614,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Marco Cinelli",
@@ -1336,7 +1687,18 @@
     "Institute of Environmental Sciences",
     "CML/Industrial ecology"
    ]
-  ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Michela Lombardi",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/michela-lombardi"
+   },
+   {
+    "name": "Che Xiao",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/che-xiao"
+   }
+  ],
+  "former_phd_candidates": []
  },
  {
   "name": "Camilla Citterio",
@@ -1364,7 +1726,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Emmeline Coebergh",
@@ -1387,7 +1751,9 @@
     "CML",
     "CML Education"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Amie Corbin",
@@ -1412,7 +1778,9 @@
   "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/c/amie_corbin_200_250.jpg/amie_corbin_200_250.jpg/d200x250",
   "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/amie-corbin",
   "orcid": "",
-  "units": []
+  "units": [],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Antoine Coudard",
@@ -1449,7 +1817,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Stefano Cucurachi",
@@ -1486,6 +1856,38 @@
     "CML",
     "CML Education"
    ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Emanuel Ricardo Bachinger",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/emanuel-ricardo-bachinger"
+   },
+   {
+    "name": "Jana Enking",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/jana-enking"
+   },
+   {
+    "name": "Nethmi Sewwandi Kankanamge Dona",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/nethmi-sewwandi-kankanamge-dona"
+   },
+   {
+    "name": "Adrien Perello-y-Bestard",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/adrien-perello-y-bestard"
+   },
+   {
+    "name": "Kristie Tjokro",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/kristie-tjokro"
+   },
+   {
+    "name": "Che Xiao",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/che-xiao"
+   }
+  ],
+  "former_phd_candidates": [
+   {
+    "name": "Carlos F. Blanco Rocha",
+    "url": "https://scholarlypublications.universiteitleiden.nl/handle/1887/3455392?solr_nav%5Bid%5D=a29c4bfc3585032b5634&solr_nav%5Bpage%5D=0&solr_nav%5Boffset%5D=0"
+   }
   ]
  },
  {
@@ -1510,7 +1912,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Genesis Daquinan",
@@ -1539,7 +1943,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Sebastiaan Deetman",
@@ -1572,7 +1978,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Mona Delval",
@@ -1605,7 +2013,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Emilie Didaskalou",
@@ -1638,7 +2048,9 @@
     "CML",
     "CML General"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Lieselotte van Dijk",
@@ -1661,7 +2073,9 @@
     "CML",
     "CML Education"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Nethmi Sewwandi Kankanamge Dona",
@@ -1689,7 +2103,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Franco Donati",
@@ -1730,7 +2146,18 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Nethmi Sewwandi Kankanamge Dona",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/nethmi-sewwandi-kankanamge-dona"
+   },
+   {
+    "name": "Simon van Lierde",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/simon-van-lierde"
+   }
+  ],
+  "former_phd_candidates": []
  },
  {
   "name": "Nata Dovgalenok",
@@ -1749,7 +2176,9 @@
   "photo_url": "https://www.universiteitleiden.nl/en/design-1.0/assets/images/no-photo.jpg",
   "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/nata-dovgalenok",
   "orcid": "",
-  "units": []
+  "units": [],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Christina Drotenko",
@@ -1773,7 +2202,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Fleur van Duin",
@@ -1806,7 +2237,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Nina van Dulmen",
@@ -1834,7 +2267,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Maximilian Paul Eckardt",
@@ -1864,7 +2299,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Eman Elbadry",
@@ -1894,7 +2331,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Hazem Talaat Mohamed Mohamed Eltohamy",
@@ -1932,14 +2371,16 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Martijn van Engelenburg",
-  "title": "PhD candidate",
-  "list_role": "PhD candidate",
-  "rank": "PhD candidate",
-  "field": "industrial_ecology",
+  "title": "",
+  "list_role": "",
+  "rank": "Researcher",
+  "field": "",
   "keywords": [],
   "organisation": [
    "Science",
@@ -1956,12 +2397,9 @@
   "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/e/engelenburg-van_martijn_3.jpg/engelenburg-van_martijn_3.jpg/d200x250",
   "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/martijn-van-engelenburg",
   "orcid": "0009-0005-9775-0653",
-  "units": [
-   [
-    "CML",
-    "Industriële Ecologie"
-   ]
-  ]
+  "units": [],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Jana Enking",
@@ -1991,7 +2429,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Esther van der Ent",
@@ -2027,7 +2467,9 @@
     "CML",
     "CML Education"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Jan Willem Erisman",
@@ -2057,6 +2499,38 @@
     "CML",
     "Environmental Biology"
    ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Daan Heeling",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/1/daan-heeling"
+   },
+   {
+    "name": "Xinpeng Jin",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/xinpeng-jin"
+   },
+   {
+    "name": "Tycho Jongenelen",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/tycho-jongenelen"
+   },
+   {
+    "name": "Joran Lammers",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/joran-lammers"
+   },
+   {
+    "name": "Eva Sievers",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/eva-sievers"
+   },
+   {
+    "name": "Zihao Yuan",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/zihao-yuan"
+   }
+  ],
+  "former_phd_candidates": [
+   {
+    "name": "Pengxuan Xie",
+    "url": "https://hdl.handle.net/1887/4300763"
+   }
   ]
  },
  {
@@ -2087,7 +2561,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Lukas Johannes Feldmann",
@@ -2117,7 +2593,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Tomer Fishman",
@@ -2170,7 +2648,30 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Shiza Aslam",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/shiza-aslam"
+   },
+   {
+    "name": "Catrin Böcher",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/catrin-bocher"
+   },
+   {
+    "name": "Martijn van Engelenburg",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/martijn-van-engelenburg"
+   },
+   {
+    "name": "Lingli Hou",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/lingli-hou"
+   },
+   {
+    "name": "Nils Pauliks",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/nils-pauliks"
+   }
+  ],
+  "former_phd_candidates": []
  },
  {
   "name": "Elena Ivars Folch",
@@ -2194,7 +2695,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Nova Folkersma",
@@ -2217,7 +2720,9 @@
     "CML",
     "CML Education"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Mirko Forastiere",
@@ -2250,7 +2755,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Ming Fricke",
@@ -2280,7 +2787,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Agnese Fuortes",
@@ -2304,7 +2813,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Cédric Furrer",
@@ -2328,7 +2839,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Marie Förg",
@@ -2352,7 +2865,9 @@
     "Hortus Botanicus",
     "HB Public affairs and Fundraising"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Christina Galafton",
@@ -2380,7 +2895,9 @@
     "CML",
     "Ecotoxicology HGL"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Joseph Gent",
@@ -2404,7 +2921,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Daniel Zumel Gete",
@@ -2433,7 +2952,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Haye Geukes",
@@ -2463,7 +2984,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Iman Goudarzi",
@@ -2493,7 +3016,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Nicolette Egberts-de Greef",
@@ -2516,14 +3041,47 @@
     "CML",
     "CML General"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
+ },
+ {
+  "name": "Kevin Groen",
+  "title": "Postdoc",
+  "list_role": "Postdoc",
+  "rank": "Postdoc",
+  "field": "environmental_biology",
+  "keywords": [
+   "biodiversity",
+   "conservation biology",
+   "dna biomonitoring",
+   "molecular biology"
+  ],
+  "organisation": [
+   "Science",
+   "Institute of Environmental Sciences (CML)",
+   "Department of Environmental Biology"
+  ],
+  "summary": "Kevin Groen is a PhD candidate at the CML focussing on unraveling the effect of human impacts on predator-prey interactions, using quantitative diet (DNA) analyses. Kevin Groen has a B.Sc. degree in Life Science & Technology from the Technical University of Delft and Leiden University with a chemistry minor from Glasgow University. Furthermore, he holds an MSc degree in Biology, specializing in the field of conservation biology and ecology, from Leiden University. His first M.Sc. research project, at the Institute of Environmental Sciences, Leiden, focused on linking bee distribution to landscape configuration using GIS, for which he was awarded the Stans prize in 2015. The second research project he conducted took place in the Indian part of the Himalaya (Ladakh), in collaboration with Wageningen University and the Snow Leopard Conservancy India Trust. Where he surveyed macroinvertebrates and bird diversity along a high altitudinal gradient, to determine the food availability for birds using the Central Asian flyway. At the start of 2017, Kevin also worked as a research assistant to update the Gene technology practical at the Leiden Institute of Chemistry. Kevin’s Ph.D. at the CML will focus on unraveling the effect of human impacts on predator-prey interactions, using quantitative diet (DNA) analyses. Jeremy A. Miller, Menno Schilthuizen, Jennie Lilliendahl Burmester, Lot van der Graaf, Vincent Merckx, Merlijn Jocqué, Paul Joseph Antonius Kessler, Tom Maurice Fayle, Thijmen Breeschoten, Regi Broeren, Roderick Bouman, Wan-Ji Chua, Frida Feijen, Tanita Fermont, Kevin Groen, Marvin Groen, Nicolaas Johannes Cornelis Kil, Henrica Allegonda de Laat, Michelangelo Sergio Moerland, Carole Moncoquet, Elisa Panjang, Amelia Joyce Philip, Rebecca Roca-Eriksen, Bastiaan Rooduijn, Marit van Santen, Violet Swakman, Meaghan N. Evans, Luke J. Evans, Kieran Love, Sarah H Joscelyne, Anya Victoria Tober, Hannah F. Wilson, Laurentius N. Ambu, Benoit Goossens (2014). Dispatch from the field: ecology of ground-web-building spiders with description of a new species (Araneae, Symphytognathidae). Biodiversity Data Journal, (2), e1076. Advance online publication.",
+  "projects": [],
+  "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/g/kevin_groen_200_250.jpg/kevin_groen_200_250.jpg/d200x250",
+  "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/kevin-groen",
+  "orcid": "0000-0001-6049-6325",
+  "units": [
+   [
+    "CML",
+    "Environmental Biology"
+   ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Marvin Groen",
-  "title": "PhD Candidate",
-  "list_role": "PhD Candidate",
-  "rank": "PhD candidate",
-  "field": "environmental_biology",
+  "title": "",
+  "list_role": "",
+  "rank": "Researcher",
+  "field": "",
   "keywords": [
    "biodiversity",
    "field ecology",
@@ -2540,12 +3098,9 @@
   "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/g/marvin-groen_cascade_dorpssafari_30092023_foto--at-burolab-laura-abbink-39.jpeg/marvin-groen_cascade_dorpssafari_30092023_foto--at-burolab-laura-abbink-39.jpeg/d200x250",
   "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/marvin-groen",
   "orcid": "",
-  "units": [
-   [
-    "CML",
-    "Environmental Biology"
-   ]
-  ]
+  "units": [],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Sebastiaan Grosscurt",
@@ -2575,7 +3130,35 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
+ },
+ {
+  "name": "Klara Grünewald",
+  "title": "PhD Candidate",
+  "list_role": "PhD Candidate",
+  "rank": "PhD candidate",
+  "field": "industrial_ecology",
+  "keywords": [],
+  "organisation": [
+   "Science",
+   "Institute of Environmental Sciences (CML)",
+   "Department of Industrial Ecology"
+  ],
+  "summary": "",
+  "projects": [],
+  "photo_url": "https://www.universiteitleiden.nl/en/design-1.0/assets/images/no-photo.jpg",
+  "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/klara-grunewald",
+  "orcid": "",
+  "units": [
+   [
+    "CML",
+    "Industriële Ecologie"
+   ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Alena Gsell",
@@ -2605,7 +3188,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Jeroen Guinee",
@@ -2646,6 +3231,50 @@
     "CML",
     "Industriële Ecologie"
    ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Thomas Arblaster",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/thomas-arblaster"
+   },
+   {
+    "name": "Nata Dovgalenok",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/nata-dovgalenok"
+   },
+   {
+    "name": "Nina van Dulmen",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/nina-van-dulmen"
+   },
+   {
+    "name": "Cédric Furrer",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/cedric-furrer"
+   },
+   {
+    "name": "Amelie Müller",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/amelie-muller"
+   },
+   {
+    "name": "Timothy Na",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/timothy-na"
+   },
+   {
+    "name": "Aaron Paris",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/aaron-paris"
+   },
+   {
+    "name": "Hazem Talaat Mohamed Mohamed Eltohamy",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/hazem-talaat-mohamed-mohamed-eltohamy"
+   }
+  ],
+  "former_phd_candidates": [
+   {
+    "name": "Natalya Tsoy",
+    "url": "https://scholar.google.com/citations?user=Uln7kF8AAAAJ&hl=en"
+   },
+   {
+    "name": "Elizabeth Migoni Alejandre",
+    "url": "https://hdl.handle.net/1887/3643103"
+   }
   ]
  },
  {
@@ -2677,32 +3306,9 @@
     "Institute of Environmental Sciences",
     "CML/Industrial ecology"
    ]
-  ]
- },
- {
-  "name": "Helias Udo de Haes",
-  "title": "Professor emeritus",
-  "list_role": "Professor emeritus",
-  "rank": "Professor emeritus",
-  "field": "",
-  "keywords": [
-   "life cycle assessment (lca)"
   ],
-  "organisation": [
-   "Science",
-   "Institute of Environmental Sciences (CML)"
-  ],
-  "summary": "Prof. Helias A. Udo de Haes graduated in 1968 in biology at Leiden University. Prof. Helias A. Udo de Haes graduated in 1968 in biology at Leiden University. He performed his PhD research in the Max Planck Institut für Verhaltensphysiologie, in Seewiesen, Germany. After some years at the Technical University in Delft he joined the new department on Environmental Biology at Leiden University. In 1978 he founded CML as an interfacultary institute at the same university, of which he became the first director. In 1986 he was appointed as professor in environmental sciences. Since the beginning of the eighties research regarding the development of tools for environmental systems analysis came on the agenda of the institute, in particular Life Cycle Assessment (LCA) and Substance Flow Analysis (SFA). Personally he has been very active in the field of LCA, mainly at an international level. For many years he has been chairman of the LCA Steering Committee of SETAC-Europe. Since 1995 he has contributed to the standardization of LCA under ISO. He took the initiative for the establishment of the UNEP/SETAC Life Cycle Initiative for identifying best available practice in Life Cycle Assessment and Life Cycle Management, of which he has been the first director. In October 2006 he retired as scientific director. He is now active in the field of sustainability certification of natural resources. He is chairman of the Dutch Timber Procurement Assessment Committee and of the CEN Technical Committee 383 on biomass for energy applications.",
-  "projects": [],
-  "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/u/helias_udo_de_haes_200_250.jpg/helias_udo_de_haes_200_250.jpg/d200x250",
-  "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/helias-udo-de-haes",
-  "orcid": "",
-  "units": [
-   [
-    "CML",
-    "CML General"
-   ]
-  ]
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Rosalie Hagenaars",
@@ -2731,7 +3337,9 @@
     "CML",
     "Industrial Ecology HGL"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Emilia Hannula",
@@ -2761,6 +3369,26 @@
     "CML",
     "Environmental Biology"
    ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Danny Lopes Ramos",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/danny-lopes-ramos"
+   },
+   {
+    "name": "Sophie Planchenault",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/sophie-planchenault"
+   },
+   {
+    "name": "Isabel Siles Asaff",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/isabel-siles-asaff"
+   }
+  ],
+  "former_phd_candidates": [
+   {
+    "name": "Ruiqi Wang",
+    "url": "https://hdl.handle.net/1887/4304992"
+   }
   ]
  },
  {
@@ -2785,7 +3413,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Reinout Heijungs",
@@ -2817,7 +3447,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Patrik Henriksson",
@@ -2841,7 +3473,30 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Emanuel Ricardo Bachinger",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/emanuel-ricardo-bachinger"
+   },
+   {
+    "name": "Mona Delval",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/mona-delval"
+   },
+   {
+    "name": "Iman Goudarzi",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/iman-goudarzi"
+   },
+   {
+    "name": "Arthur Schoorlemmer",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/arthur-schoorlemmer"
+   },
+   {
+    "name": "Aysegül Çelik",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/aysegul-celik"
+   }
+  ],
+  "former_phd_candidates": []
  },
  {
   "name": "Glenn Aguilar Hernandez",
@@ -2874,7 +3529,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Maaike van den Hil",
@@ -2898,7 +3555,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Rutger Hoekstra",
@@ -2925,30 +3584,54 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
- },
- {
-  "name": "Maurits Hoogervorst",
-  "title": "Internship Labs",
-  "list_role": "Internship Labs",
-  "rank": "Support staff",
-  "field": "",
-  "keywords": [],
-  "organisation": [
-   "Science",
-   "Institute of Environmental Sciences (CML)",
-   "Department of Environmental Biology"
   ],
-  "summary": "",
-  "projects": [],
-  "photo_url": "https://www.universiteitleiden.nl/en/design-1.0/assets/images/no-photo.jpg",
-  "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/maurits-hoogervorst",
-  "orcid": "",
-  "units": [
-   [
-    "CML",
-    "CML General"
-   ]
+  "phd_candidates": [
+   {
+    "name": "Rebecca Belfiore",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/rebecca-belfiore"
+   },
+   {
+    "name": "Bertram de Boer",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/bertram-de-boer"
+   },
+   {
+    "name": "Matteo De Luca",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/matteo-de-luca"
+   },
+   {
+    "name": "Christina Drotenko",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/christina-drotenko"
+   },
+   {
+    "name": "Annegeke Jansen",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/annegeke-jansen"
+   },
+   {
+    "name": "Merle Praum",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/merle-praum"
+   },
+   {
+    "name": "Inge Schrijver",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/inge-schrijver"
+   },
+   {
+    "name": "Anita Vollmer",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/anita-vollmer"
+   },
+   {
+    "name": "Feifei Wang",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/feifei-wang"
+   }
+  ],
+  "former_phd_candidates": [
+   {
+    "name": "Kedi Liu",
+    "url": "https://hdl.handle.net/1887/4299367"
+   },
+   {
+    "name": "Irlan Rum",
+    "url": "https://www.universiteitleiden.nl"
+   }
   ]
  },
  {
@@ -2979,7 +3662,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Jie Hu",
@@ -3008,7 +3693,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Mingming Hu",
@@ -3040,7 +3727,22 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Droovi De Zilva",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/droovi-de-zilva"
+   },
+   {
+    "name": "Marc van der Meide",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/marc-van-der-meide"
+   },
+   {
+    "name": "Han Yu",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/han-yu"
+   }
+  ],
+  "former_phd_candidates": []
  },
  {
   "name": "Gjalt Huppes",
@@ -3070,7 +3772,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Pablo Ilgemann",
@@ -3105,7 +3809,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Robert Istrate",
@@ -3142,7 +3848,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Shruti Jain",
@@ -3170,7 +3878,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Annegeke Jansen",
@@ -3198,7 +3908,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Andrea Herrera Jaramillo",
@@ -3226,7 +3938,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Xinpeng Jin",
@@ -3254,13 +3968,15 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Carola Jongbloed",
-  "title": "Development technician",
-  "list_role": "Development technician",
-  "rank": "Support staff",
+  "title": "",
+  "list_role": "",
+  "rank": "Researcher",
   "field": "",
   "keywords": [],
   "organisation": [
@@ -3273,12 +3989,9 @@
   "photo_url": "https://www.universiteitleiden.nl/en/design-1.0/assets/images/no-photo.jpg",
   "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/carola-jongbloed",
   "orcid": "",
-  "units": [
-   [
-    "CML",
-    "CML General"
-   ]
-  ]
+  "units": [],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Tycho Jongenelen",
@@ -3315,7 +4028,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Kaushar Kagzi",
@@ -3342,7 +4057,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Harsha Ramesh Kandackappalli",
@@ -3366,7 +4083,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Hazal Kandemir",
@@ -3395,7 +4114,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Martijne Kannekens",
@@ -3424,7 +4145,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Raili Kary",
@@ -3453,7 +4176,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Harm Keidel",
@@ -3476,7 +4201,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Natalya Kharitonova",
@@ -3499,7 +4226,9 @@
     "CML",
     "CML General"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Exavery Kigosi",
@@ -3523,7 +4252,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Lena Kilian",
@@ -3551,7 +4282,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Rene Kleijn",
@@ -3606,6 +4339,106 @@
     "CML",
     "Industriële Ecologie"
    ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Shiza Aslam",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/shiza-aslam"
+   },
+   {
+    "name": "Mariana Braz Pires",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/mariana-braz-pires"
+   },
+   {
+    "name": "Nata Dovgalenok",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/nata-dovgalenok"
+   },
+   {
+    "name": "Maximilian Paul Eckardt",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/maximilian-paul-eckardt"
+   },
+   {
+    "name": "Nethmi Sewwandi Kankanamge Dona",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/nethmi-sewwandi-kankanamge-dona"
+   },
+   {
+    "name": "Simon van Lierde",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/simon-van-lierde"
+   },
+   {
+    "name": "Alessia Linares Capurro",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/alessia-linares-capurro"
+   },
+   {
+    "name": "Berend Mintjes",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/berend-mintjes"
+   },
+   {
+    "name": "Brenda Miranda Xicotencatl",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/brenda-miranda-xicotencatl"
+   },
+   {
+    "name": "Harsha Ramesh Kandackappalli",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/harsha-ramesh-kandackappalli"
+   },
+   {
+    "name": "Oscar Rueda",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/oscar-rueda"
+   },
+   {
+    "name": "Stellina Samuel",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/stellina-samuel"
+   },
+   {
+    "name": "Inge Schrijver",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/inge-schrijver"
+   },
+   {
+    "name": "Anita Vollmer",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/anita-vollmer"
+   }
+  ],
+  "former_phd_candidates": [
+   {
+    "name": "Maarten Koese",
+    "url": "https://scholar.google.com/citations?user=12GWoLgAAAAJ&hl=nl"
+   },
+   {
+    "name": "Maarten Koese",
+    "url": "https://hdl.handle.net/1887/4304220"
+   },
+   {
+    "name": "Zhenyang Chen",
+    "url": "https://hdl.handle.net/1887/4289526"
+   },
+   {
+    "name": "Estelle Gervais",
+    "url": "https://www.researchgate.net/scientific-contributions/Estelle-Gervais-2154223956"
+   },
+   {
+    "name": "Susan van den Brink",
+    "url": "https://hdl.handle.net/1887/4180546"
+   },
+   {
+    "name": "Sander van Nielen",
+    "url": "https://hdl.handle.net/1887/4107092"
+   },
+   {
+    "name": "Yanan Liang",
+    "url": "https://hdl.handle.net/1887/4092819"
+   },
+   {
+    "name": "Chengjian Xu",
+    "url": "https://scholar.google.com/citations?user=PCUfLXwAAAAJ&hl=zh-CN"
+   },
+   {
+    "name": "Xiaoyang Zhong",
+    "url": "https://iiasa.ac.at/staff/xiaoyang-zhong"
+   },
+   {
+    "name": "Sebastiaan Deetman",
+    "url": "https://scholar.google.com/citations?user=0gpGSg0AAAAJ&hl=nl"
+   }
   ]
  },
  {
@@ -3629,7 +4462,9 @@
     "CML",
     "CML General"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Jonas Klimt",
@@ -3658,7 +4493,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Ingeborg Kluts",
@@ -3682,7 +4519,9 @@
     "CML",
     "CML Education"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Frédérique Kok",
@@ -3705,7 +4544,9 @@
     "CML",
     "CML General"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Arjan de Koning",
@@ -3732,7 +4573,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Sammy Koning",
@@ -3755,7 +4598,9 @@
     "CML",
     "CML Education"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Guusje Koorneef",
@@ -3785,7 +4630,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Gijsbert Korevaar",
@@ -3809,7 +4656,9 @@
     "CML",
     "CML Education"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Anniek Kortleve",
@@ -3837,7 +4686,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Philipp Kropf",
@@ -3866,7 +4717,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Alp Kuvrag",
@@ -3895,7 +4748,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Sonja Kwant",
@@ -3918,7 +4773,9 @@
     "CML",
     "CML Education"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Joran Lammers",
@@ -3946,7 +4803,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Charlotte Lapré",
@@ -3971,7 +4830,9 @@
     "CML",
     "CML General"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Maria Legumi",
@@ -3995,7 +4856,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Kai Li",
@@ -4023,7 +4886,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Simeng Li",
@@ -4047,7 +4912,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Justin Lian",
@@ -4079,7 +4946,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Yanan Liang",
@@ -4111,7 +4980,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Simon van Lierde",
@@ -4140,7 +5011,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Hai Lin",
@@ -4169,6 +5042,26 @@
     "CML",
     "Industriële Ecologie"
    ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Anne van Rossum",
+    "url": "https://scholarlypublications.universiteitleiden.nl/handle/1887/3170176?solr_nav%5Bid%5D=03c7815d76f1822a26a9&solr_nav%5Bpage%5D=0&solr_nav%5Boffset%5D=0"
+   }
+  ],
+  "former_phd_candidates": [
+   {
+    "name": "Zhenyang Chen",
+    "url": "https://hdl.handle.net/1887/4289526"
+   },
+   {
+    "name": "Kai Li",
+    "url": "https://hdl.handle.net/1887/4209464"
+   },
+   {
+    "name": "Xiaoyang Zhong",
+    "url": "https://hdl.handle.net/1887/3620017"
+   }
   ]
  },
  {
@@ -4193,7 +5086,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Baoxiao Liu",
@@ -4222,7 +5117,9 @@
     "CML",
     "Industrial Ecology HGL"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Chengyi Liu",
@@ -4251,7 +5148,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Heath Logan",
@@ -4274,7 +5173,9 @@
   "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/l/logan-heath-cml.jpg/logan-heath-cml.jpg/d200x250",
   "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/heath-logan",
   "orcid": "",
-  "units": []
+  "units": [],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Michela Lombardi",
@@ -4306,7 +5207,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Matteo De Luca",
@@ -4330,7 +5233,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Bartolomeus Häussling Löwgren",
@@ -4360,7 +5265,9 @@
     "CML",
     "Ecotoxicology HGL"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Jan Macher",
@@ -4383,7 +5290,9 @@
     "CML",
     "CML Education"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Ursula Cardenas Mamani",
@@ -4407,7 +5316,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Fatma Al Manji",
@@ -4437,7 +5348,9 @@
     "CML",
     "CML General"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Yuanyuan Mao",
@@ -4467,7 +5380,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Ilse Markensteijn",
@@ -4493,7 +5408,9 @@
     "CML",
     "Leiden-Delft-Erasmus"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Marc van der Meide",
@@ -4521,7 +5438,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Stefano Merciai",
@@ -4549,7 +5468,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Berend Mintjes",
@@ -4577,7 +5498,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "José Mogollón",
@@ -4606,6 +5529,86 @@
     "CML",
     "Industriële Ecologie"
    ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Catrin Böcher",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/catrin-bocher"
+   },
+   {
+    "name": "Antoine Coudard",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/antoine-coudard"
+   },
+   {
+    "name": "Lukas Johannes Feldmann",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/lukas-johannes-feldmann"
+   },
+   {
+    "name": "Klara Grünewald",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/klara-grunewald"
+   },
+   {
+    "name": "Andrea Herrera Jaramillo",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/andrea-herrera-jaramillo"
+   },
+   {
+    "name": "Xinpeng Jin",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/xinpeng-jin"
+   },
+   {
+    "name": "Raili Kary",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/raili-kary"
+   },
+   {
+    "name": "Anniek Kortleve",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/anniek-kortleve"
+   },
+   {
+    "name": "Michela Lombardi",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/michela-lombardi"
+   },
+   {
+    "name": "Sowmya Marriyapillai Ravisandiran",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/sowmya-marriyapillai-ravisandiran"
+   },
+   {
+    "name": "Oscar Rueda",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/oscar-rueda"
+   },
+   {
+    "name": "Harmjan de Vries",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/harmjan-de-vries"
+   },
+   {
+    "name": "Jatmiko Wahyudi",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/jatmiko-wahyudi"
+   },
+   {
+    "name": "Jiahui Wang",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/jiahui-wang"
+   }
+  ],
+  "former_phd_candidates": [
+   {
+    "name": "Anniek Kortleve",
+    "url": "https://hdl.handle.net/1887/4310459"
+   },
+   {
+    "name": "Chen Tang",
+    "url": "https://hdl.handle.net/1887/4304420"
+   },
+   {
+    "name": "Oscar Rueda",
+    "url": "https://hdl.handle.net/1887/4304407"
+   },
+   {
+    "name": "Pengxuan Xie",
+    "url": "https://hdl.handle.net/1887/4300763"
+   },
+   {
+    "name": "Antoine Coudard",
+    "url": "https://hdl.handle.net/1887/4260817"
+   }
   ]
  },
  {
@@ -4634,7 +5637,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Athanasios Moraitis",
@@ -4664,7 +5669,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Joeri Morpurgo",
@@ -4697,7 +5704,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Juan Munizaga-Plaza",
@@ -4721,7 +5730,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Amelie Müller",
@@ -4745,7 +5756,9 @@
   "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/m/muller-amelie-cml.jpg/muller-amelie-cml.jpg/d200x250",
   "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/amelie-muller",
   "orcid": "0000-0001-5609-5609",
-  "units": []
+  "units": [],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Timothy Na",
@@ -4775,7 +5788,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Matana NG'Weli",
@@ -4805,7 +5820,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Sander van Nielen",
@@ -4834,7 +5851,9 @@
   "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/n/nielen-sander-cml.jpg/nielen-sander-cml.jpg/d200x250",
   "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/sander-van-nielen",
   "orcid": "0000-0002-5441-0836",
-  "units": []
+  "units": [],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Lauran van Oers",
@@ -4866,7 +5885,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Pauline Offerhaus",
@@ -4889,7 +5910,9 @@
     "CML",
     "CML General"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Aafke Oldenbeuving",
@@ -4913,7 +5936,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Ester Oloije",
@@ -4942,7 +5967,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Milan Oostwouder",
@@ -4965,7 +5992,9 @@
     "CML",
     "CML General"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Alexander van Oudenhoven",
@@ -5006,6 +6035,30 @@
     "CML",
     "Environmental Biology"
    ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Jill den Boer",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/jill-den-boer"
+   },
+   {
+    "name": "Haye Geukes",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/haye-geukes"
+   },
+   {
+    "name": "Eva Sievers",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/eva-sievers"
+   }
+  ],
+  "former_phd_candidates": [
+   {
+    "name": "Meng Li",
+    "url": "https://hdl.handle.net/1887/5004300"
+   },
+   {
+    "name": "Haye Geukes",
+    "url": "https://hdl.handle.net/1887/5004552"
+   }
   ]
  },
  {
@@ -5035,7 +6088,9 @@
     "CML",
     "Ecotoxicology HGL"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Yannick Overzee",
@@ -5059,7 +6114,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Aaron Paris",
@@ -5088,7 +6145,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Nils Pauliks",
@@ -5120,7 +6179,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Clara Payro",
@@ -5144,6 +6205,103 @@
     "CML",
     "Industriële Ecologie"
    ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
+ },
+ {
+  "name": "Willie Peijnenburg",
+  "title": "Professor emeritus Environmental toxicology and biodiversity",
+  "list_role": "Professor emeritus Environmental toxicology and biodiversity",
+  "rank": "Professor emeritus",
+  "field": "",
+  "keywords": [
+   "biodiversity",
+   "ecotoxicology",
+   "environmental risk assessment",
+   "fate assessment",
+   "inorganic chemistry",
+   "nanotoxicology",
+   "organic chemistry"
+  ],
+  "organisation": [
+   "Science",
+   "Institute of Environmental Sciences (CML)",
+   "Department of Environmental Biology"
+  ],
+  "summary": "Willie Peijnenburg graduated in 1984 in organic chemistry from Eindhoven University of Technology. In 1988 he received his PhD for the thesis entitled “An Experimental and Quantumchemical Study on the Mechanism and Stereochemistry of Photochemical [1,3] Sigmatropic Shifts”. Willie Peijnenburg graduated in 1984 in organic chemistry from Eindhoven University of Technology. In 1988 he received his PhD for the thesis entitled “An Experimental and Quantumchemical Study on the Mechanism and Stereochemistry of Photochemical [1,3] Sigmatropic Shifts”. Following completion of the Ph.D. thesis, he started a career at the Dutch National Institute for Public Health and the Environment (RIVM), and now holds the position of Project Manager/Scientific coordinator at the Laboratory for Ecological Risk Assessment. His main research interests are related to developing predictive models to assess the fate and effects of classical and emerging chemicals in the environment, and the assessment of the mutual impact of chemical and non-chemical stressors on ecosystem sustainability. At CML he holds the Research Chair “Environmental Toxicology and Biodiversity”. Within this newly established chair, the focus is on studying the actual impacts of interactions of chemical and non-chemical stressors (like climate change, changing land use, emission of emerging chemicals) on biodiversity.",
+  "projects": [],
+  "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/p/w.-peijnenburg-cml-200.jpg/w.-peijnenburg-cml-200.jpg/d200x250",
+  "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/willie-peijnenburg",
+  "orcid": "0000-0003-2958-9149",
+  "units": [
+   [
+    "CML",
+    "CML Onderzoek"
+   ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": [
+   {
+    "name": "Yuchao Song",
+    "url": "https://hdl.handle.net/1887/4149884"
+   },
+   {
+    "name": "Fan Zhang",
+    "url": "https://hdl.handle.net/1887/3656647"
+   },
+   {
+    "name": "Bregje Brinkmann",
+    "url": "https://hdl.handle.net/1887/3494409"
+   },
+   {
+    "name": "Qi Yu",
+    "url": "https://scholar.google.com/citations?user=O0lXUqYAAAAJ&hl=en&oi=ao"
+   },
+   {
+    "name": "Carlos Felipe Blanco Rocha",
+    "url": "https://scholar.google.com/citations?user=Gv-DdUUAAAAJ&hl=en"
+   },
+   {
+    "name": "Juan Wu",
+    "url": "https://scholarlypublications.universiteitleiden.nl/handle/1887/3247158?solr_nav%5Bid%5D=d7b6b83dea2b07a9a75f&solr_nav%5Bpage%5D=0&solr_nav%5Boffset%5D=0"
+   },
+   {
+    "name": "Marinda van Pomeren",
+    "url": "https://www.google.nl/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&cad=rja&uact=8&ved=2ahUKEwjnm93Z2K_mAhXRxoUKHWU9ASsQFjAAegQIBBAB&url=https%3A%2F%2Fopenaccess.leidenuniv.nl%2Fhandle%2F1887%2F71375&usg=AOvVaw0udOpvYgzUuAfqVL2fX_6K"
+   },
+   {
+    "name": "Chimere May Ohajinwa",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/66320?_ga=2.34736035.300576175.1580460160-1850453684.1580460160"
+   },
+   {
+    "name": "Yinlong Xiao",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/56155?_ga=2.34736035.300576175.1580460160-1850453684.1580460160"
+   },
+   {
+    "name": "Guangchao Chen",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/55947?_ga=2.72568465.300576175.1580460160-1850453684.1580460160"
+   },
+   {
+    "name": "Yang Liu",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/35907?_ga=2.72568465.300576175.1580460160-1850453684.1580460160"
+   },
+   {
+    "name": "Oleksandra Ieromina",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/33016?_ga=2.72568465.300576175.1580460160-1850453684.1580460160"
+   },
+   {
+    "name": "Lan Song",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/33238?_ga=2.38415009.300576175.1580460160-1850453684.1580460160"
+   },
+   {
+    "name": "Jing Hua",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/34955?_ga=2.38415009.300576175.1580460160-1850453684.1580460160"
+   },
+   {
+    "name": "Hao Qiu",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/25885?_ga=2.38415009.300576175.1580460160-1850453684.1580460160"
+   }
   ]
  },
  {
@@ -5173,7 +6331,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Mariana Braz Pires",
@@ -5203,7 +6363,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Sophie Planchenault",
@@ -5231,7 +6393,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Martin van der Plas",
@@ -5255,7 +6419,9 @@
   "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/p/plas-martin-van-der-cml.png/plas-martin-van-der-cml.png/d200x250",
   "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/martin-van-der-plas",
   "orcid": "0009-0004-0166-2951",
-  "units": []
+  "units": [],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Mariska van Pouderoijen",
@@ -5278,7 +6444,9 @@
     "CML",
     "CML General"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Merle Praum",
@@ -5308,7 +6476,9 @@
     "CML",
     "Industrial Ecology HGL"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Peiyan Qin",
@@ -5338,7 +6508,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Danny Lopes Ramos",
@@ -5362,7 +6534,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Sowmya Marriyapillai Ravisandiran",
@@ -5391,7 +6565,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Lavinia Reitz",
@@ -5420,7 +6596,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Roy Remme",
@@ -5455,6 +6633,26 @@
     "CML",
     "Environmental Biology"
    ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Jill den Boer",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/jill-den-boer"
+   },
+   {
+    "name": "Ming Fricke",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/ming-fricke"
+   },
+   {
+    "name": "Yuanyuan Mao",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/yuanyuan-mao"
+   }
+  ],
+  "former_phd_candidates": [
+   {
+    "name": "Meng Li",
+    "url": "https://hdl.handle.net/1887/5004300"
+   }
   ]
  },
  {
@@ -5479,7 +6677,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Carlos Felipe Blanco Rocha",
@@ -5524,14 +6724,38 @@
     "CML",
     "Industriële Ecologie"
    ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Nina van Dulmen",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/nina-van-dulmen"
+   },
+   {
+    "name": "Agnese Fuortes",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/agnese-fuortes"
+   },
+   {
+    "name": "Pablo Ilgemann",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/pablo-ilgemann"
+   },
+   {
+    "name": "Adrien Perello-y-Bestard",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/adrien-perello-y-bestard"
+   }
+  ],
+  "former_phd_candidates": [
+   {
+    "name": "Maarten Koese",
+    "url": "https://hdl.handle.net/1887/4304220"
+   }
   ]
  },
  {
   "name": "Arthur Ronner",
-  "title": "Education and research staff member",
-  "list_role": "Education and research staff member",
+  "title": "",
+  "list_role": "",
   "rank": "Researcher",
-  "field": "industrial_ecology",
+  "field": "",
   "keywords": [
    "environmental modelling",
    "global hydrology"
@@ -5546,12 +6770,9 @@
   "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/r/ronner-arthur-cml.jpg/ronner-arthur-cml.jpg/d200x250",
   "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/arthur-ronner",
   "orcid": "",
-  "units": [
-   [
-    "CML",
-    "Industriële Ecologie"
-   ]
-  ]
+  "units": [],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Marije Roozekrans",
@@ -5574,7 +6795,9 @@
     "CML",
     "CML Education"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Oscar Rueda",
@@ -5602,7 +6825,9 @@
     "CML",
     "Industrial Ecology HGL"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Stellina Samuel",
@@ -5626,7 +6851,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Emilio Solis Sanchez",
@@ -5656,7 +6883,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Laura Scherer",
@@ -5685,7 +6914,51 @@
   "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/s/scherer_200_250.jpg/scherer_200_250.jpg/d200x250",
   "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/laura-scherer",
   "orcid": "0000-0002-0194-9942",
-  "units": []
+  "units": [],
+  "phd_candidates": [
+   {
+    "name": "Jennifer Anderson",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/jennifer-anderson"
+   },
+   {
+    "name": "Annetrude Boeije",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/annetrude-boeije"
+   },
+   {
+    "name": "Stephanie Cap",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/stephanie-cap"
+   },
+   {
+    "name": "Sterre ter Haar",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/sterre-ter-haar"
+   },
+   {
+    "name": "Philipp Kropf",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/philipp-kropf"
+   },
+   {
+    "name": "Baoxiao Liu",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/baoxiao-liu"
+   },
+   {
+    "name": "Sebastian Richter",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/sebastian-richter"
+   }
+  ],
+  "former_phd_candidates": [
+   {
+    "name": "Stephanie Cap",
+    "url": "https://hdl.handle.net/1887/4310459"
+   },
+   {
+    "name": "Zhongxiao Sun",
+    "url": "https://hdl.handle.net/1887/3180744"
+   },
+   {
+    "name": "Yi Jin",
+    "url": "https://hdl.handle.net/1887/3309976"
+   }
+  ]
  },
  {
   "name": "Arthur Schoorlemmer",
@@ -5715,7 +6988,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Maarten Schrama",
@@ -5744,6 +7019,22 @@
     "CML",
     "Environmental Biology"
    ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Yannick Overzee",
+    "url": "https://www.universiteitleiden.nl/medewerkers/yannick-overzee"
+   }
+  ],
+  "former_phd_candidates": [
+   {
+    "name": "Loui Krol",
+    "url": "https://www.researchgate.net/profile/Louie-Krol"
+   },
+   {
+    "name": "Sam Boerlijst",
+    "url": "https://scholar.google.com/citations?user=JAHXTMQAAAAJ&hl=en"
+   }
   ]
  },
  {
@@ -5769,7 +7060,9 @@
   "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/s/schrijver-inge-cml.jpg/schrijver-inge-cml.jpg/d200x250",
   "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/inge-schrijver",
   "orcid": "0009-0008-8736-3926",
-  "units": []
+  "units": [],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Ester Segers",
@@ -5792,7 +7085,9 @@
     "CML",
     "Leiden-Delft-Erasmus"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Yun Shao",
@@ -5820,7 +7115,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Yali Si",
@@ -5853,7 +7150,22 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Joseph Gent",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/joseph-gent"
+   },
+   {
+    "name": "Jie Hu",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/jie-hu"
+   },
+   {
+    "name": "Chengyi Liu",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/chengyi-liu"
+   }
+  ],
+  "former_phd_candidates": []
  },
  {
   "name": "Eva Sievers",
@@ -5883,7 +7195,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Mariana Gliesch Silva",
@@ -5911,7 +7225,9 @@
     "CML",
     "CML Education"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Rita de Sousa e Silva",
@@ -5946,7 +7262,18 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Yuanyuan Mao",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/yuanyuan-mao"
+   },
+   {
+    "name": "Athanasios Moraitis",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/athanasios-moraitis"
+   }
+  ],
+  "former_phd_candidates": []
  },
  {
   "name": "Maximilian Simon",
@@ -5975,7 +7302,9 @@
     "CML",
     "Ecotoxicology HGL"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Geert de Snoo",
@@ -6014,6 +7343,146 @@
     "CML",
     "CML Onderzoek"
    ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Jie Hu",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/jie-hu"
+   }
+  ],
+  "former_phd_candidates": [
+   {
+    "name": "Monica Chege",
+    "url": "https://hdl.handle.net/1887/4286732"
+   },
+   {
+    "name": "Kaixuan Pan",
+    "url": "https://hdl.handle.net/1887/3619129"
+   },
+   {
+    "name": "Ayu Swaningrum",
+    "url": "https://hdl.handle.net/1887/3627823"
+   },
+   {
+    "name": "Oisman Mabhachi",
+    "url": "https://scholarlypublications.universiteitleiden.nl/handle/1887/3193882?solr_nav%5Bid%5D=ba0be9b3ebe992970c15&solr_nav%5Bpage%5D=0&solr_nav%5Boffset%5D=0"
+   },
+   {
+    "name": "Henrik Barmentlo",
+    "url": "https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwjVorKkjf7sAhUQDewKHV80C-oQFjADegQIBxAC&url=https%3A%2F%2Fopenaccess.leidenuniv.nl%2Fhandle%2F1887%2F138079&usg=AOvVaw069nI79a5drZPLwn0P6AY1"
+   },
+   {
+    "name": "Francis Lesilau",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/81380"
+   },
+   {
+    "name": "Subodh Kumar Upadhyaya",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/71374"
+   },
+   {
+    "name": "Maartje Brouwer",
+    "url": "https://dspace.library.uu.nl/handle/1874/361292"
+   },
+   {
+    "name": "Girma Eshete Genbere",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/54949"
+   },
+   {
+    "name": "Rachmat Suba",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/49255"
+   },
+   {
+    "name": "Ishmael Kosamu",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/50875?_ga=2.113348871.1099183369.1581066706-1850453684.1580460160"
+   },
+   {
+    "name": "Tracy Evans",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/45834"
+   },
+   {
+    "name": "Jeroen Admiraal",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/44588"
+   },
+   {
+    "name": "Arbainsyah Arbainsyah",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/44704?_ga=2.75184402.1099183369.1581066706-1850453684.1580460160"
+   },
+   {
+    "name": "Laura Bertola",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/32419"
+   },
+   {
+    "name": "Kai Fang",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/36421"
+   },
+   {
+    "name": "Achmed Adhitya",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/44742?_ga=2.70939536.1099183369.1581066706-1850453684.1580460160"
+   },
+   {
+    "name": "Tuqa Huqa",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/36401?_ga=2.71908499.1099183369.1581066706-1850453684.1580460160"
+   },
+   {
+    "name": "Patrik Henriksson",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/36146"
+   },
+   {
+    "name": "Edi Wiloso",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/35987"
+   },
+   {
+    "name": "Oleksandra Ieromina",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/33016?_ga=2.105992323.1099183369.1581066706-1850453684.1580460160"
+   },
+   {
+    "name": "Stefano Cucurachi",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/29300?_ga=2.105992323.1099183369.1581066706-1850453684.1580460160"
+   },
+   {
+    "name": "Miladis Afidachao",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/22273?_ga=2.185178921.1099183369.1581066706-1850453684.1580460160"
+   },
+   {
+    "name": "Krijn Trimbos",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/22110?_ga=2.185178921.1099183369.1581066706-1850453684.1580460160"
+   },
+   {
+    "name": "Gidey Yinga Abay",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/22747?_ga=2.185178921.1099183369.1581066706-1850453684.1580460160"
+   },
+   {
+    "name": "Christopher Tankou",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/22848?_ga=2.185178921.1099183369.1581066706-1850453684.1580460160"
+   },
+   {
+    "name": "Aletta Verschoor",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/22695?_ga=2.176328869.1099183369.1581066706-1850453684.1580460160"
+   },
+   {
+    "name": "Marieke Hobbes",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/15036?_ga=2.176328869.1099183369.1581066706-1850453684.1580460160"
+   },
+   {
+    "name": "Steven Kragten",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/14458?_ga=2.176328869.1099183369.1581066706-1850453684.1580460160"
+   },
+   {
+    "name": "Astrid Manhoudt",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/4336?_ga=2.146824247.1099183369.1581066706-1850453684.1580460160"
+   },
+   {
+    "name": "Ralph Buij",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/20446?_ga=2.146824247.1099183369.1581066706-1850453684.1580460160"
+   },
+   {
+    "name": "Etotépé Sogbohossou",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/17988?_ga=2.146824247.1099183369.1581066706-1850453684.1580460160"
+   },
+   {
+    "name": "Xin Leng",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/15565?_ga=2.83464214.1099183369.1581066706-1850453684.1580460160"
+   }
   ]
  },
  {
@@ -6037,7 +7506,9 @@
     "CML",
     "CML General"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Bernhard Steubing",
@@ -6071,6 +7542,42 @@
     "CML",
     "Industriële Ecologie"
    ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Bartolomeus Häussling Löwgren",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/bartolomeus-haussling-lowgren"
+   },
+   {
+    "name": "Jonas Klimt",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/jonas-klimt"
+   },
+   {
+    "name": "Marc van der Meide",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/marc-van-der-meide"
+   },
+   {
+    "name": "Amelie Müller",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/amelie-muller"
+   },
+   {
+    "name": "Lavinia Reitz",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/lavinia-reitz"
+   }
+  ],
+  "former_phd_candidates": [
+   {
+    "name": "Marc Meide",
+    "url": "https://hdl.handle.net/1887/4309052"
+   },
+   {
+    "name": "Shijie Wei",
+    "url": "https://hdl.handle.net/1887/4289906"
+   },
+   {
+    "name": "Carina Harpprecht",
+    "url": "https://hdl.handle.net/1887/4289633"
+   }
   ]
  },
  {
@@ -6101,7 +7608,26 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Emilie Didaskalou",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/emilie-didaskalou"
+   },
+   {
+    "name": "Kaushar Kagzi",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/kaushar-kagzi"
+   },
+   {
+    "name": "Yun Shao",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/yun-shao"
+   },
+   {
+    "name": "Daniel Zumel Gete",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/daniel-zumel-gete"
+   }
+  ],
+  "former_phd_candidates": []
  },
  {
   "name": "Emily Strange",
@@ -6131,7 +7657,22 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Tressia Chikodza",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/tressia-chikodza"
+   },
+   {
+    "name": "Exavery Kigosi",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/exavery-kigosi"
+   },
+   {
+    "name": "Matana NG'Weli",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/matana-ngweli"
+   }
+  ],
+  "former_phd_candidates": []
  },
  {
   "name": "Peng Sun",
@@ -6155,7 +7696,9 @@
   "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/s/sun-peng-cml.jpg/sun-peng-cml.jpg/d200x250",
   "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/peng-sun",
   "orcid": "",
-  "units": []
+  "units": [],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Nuno De Mesquita César de Sá",
@@ -6184,37 +7727,9 @@
   "orcid": "0000-0001-7035-5913",
   "units": [
    []
-  ]
- },
- {
-  "name": "Oliver Taherzadeh",
-  "title": "Assistant professor",
-  "list_role": "Assistant professor",
-  "rank": "Assistant professor",
-  "field": "industrial_ecology",
-  "keywords": [
-   "environmental footprinting",
-   "global food trade",
-   "post-growth",
-   "sustainable food systems",
-   "water-energy-land system"
   ],
-  "organisation": [
-   "Science",
-   "Institute of Environmental Sciences (CML)",
-   "Department of Industrial Ecology"
-  ],
-  "summary": "Oli is an environmental economist studying the sustainability of global food systems with a focus on transitions of diets, food trade, and farmer livelihoods. After working as a researcher at the Stockholm Environment Institute, I completed my PhD at Cambridge University on a Vice-Chancellor’s scholarship, investigating resource insecurity of global supply chains. After completing my PhD, I worked in Kyoto as a Senior Researcher at the Research Institute for Humanity and Nature, advancing environmental footprint assessment of diets, households, and global food systems. I teach the Socio-Economic Policy Evaluation course of the BSc Sustainable Societies programme and lecture on macroeconomic footprinting methods. My current research integrates global food system models with microdata on consumers, farmers, and food companies to assess their roles in sustainable food transitions. I coordinate this work within the Horizon Europe GreenGrocer project, development of MATILDA (Micro-Macro Assessment Tool to Identify Low-impact Dietary Actions), and actor-level modelling of farming systems. My work has been featured in the UN FAO 2025 State of Food and Agriculture report, media outlets (The Guardian, The Ecologist, The Conversation), PNAS, Nature Food, Nature Sustainability, Global Environmental Change, and Environmental Research Letters. I have also contributed to several expert consultations (UNEP, OECD and Defra) on applying environmental data to sustainability policy.",
-  "projects": [],
-  "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/t/taherzade-oliver-cml.jpg/taherzade-oliver-cml.jpg/d200x250",
-  "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/oliver-taherzadeh",
-  "orcid": "0000-0001-6144-9483",
-  "units": [
-   [
-    "CML",
-    "Industriële Ecologie"
-   ]
-  ]
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Md Faysal Tareq",
@@ -6243,7 +7758,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Nils Thonemann",
@@ -6290,7 +7807,38 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Thomas Arblaster",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/thomas-arblaster"
+   },
+   {
+    "name": "Mona Delval",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/mona-delval"
+   },
+   {
+    "name": "Nata Dovgalenok",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/nata-dovgalenok"
+   },
+   {
+    "name": "Christina Galafton",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/christina-galafton"
+   },
+   {
+    "name": "Aaron Paris",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/aaron-paris"
+   },
+   {
+    "name": "Lavinia Reitz",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/lavinia-reitz"
+   },
+   {
+    "name": "Emilio Solis Sanchez",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/emilio-solis-sanchez"
+   }
+  ],
+  "former_phd_candidates": []
  },
  {
   "name": "Erdem Kerem Tiras",
@@ -6314,7 +7862,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Kristie Tjokro",
@@ -6343,7 +7893,9 @@
     "CML",
     "CML General"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Krijn Trimbos",
@@ -6367,7 +7919,30 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Emilie Didaskalou",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/emilie-didaskalou"
+   },
+   {
+    "name": "Fleur van Duin",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/fleur-van-duin"
+   },
+   {
+    "name": "Kaushar Kagzi",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/kaushar-kagzi"
+   },
+   {
+    "name": "Martin van der Plas",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/martin-van-der-plas"
+   },
+   {
+    "name": "Jiaxin Zhang",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/jiaxin-zhang"
+   }
+  ],
+  "former_phd_candidates": []
  },
  {
   "name": "Manuela Rueda Trujillo",
@@ -6400,7 +7975,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Tanya Tsui",
@@ -6430,7 +8007,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Arnold Tukker",
@@ -6463,6 +8042,246 @@
     "CML",
     "Industrial Ecology HGL"
    ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Rebecca Belfiore",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/rebecca-belfiore"
+   },
+   {
+    "name": "Bertram de Boer",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/bertram-de-boer"
+   },
+   {
+    "name": "Stephanie Cap",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/stephanie-cap"
+   },
+   {
+    "name": "Angela Caredda",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/angela-caredda"
+   },
+   {
+    "name": "Antoine Coudard",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/antoine-coudard"
+   },
+   {
+    "name": "Jana Enking",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/jana-enking"
+   },
+   {
+    "name": "Rosalie Hagenaars",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/rosalie-hagenaars"
+   },
+   {
+    "name": "Anniek Kortleve",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/anniek-kortleve"
+   },
+   {
+    "name": "Baoxiao Liu",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/baoxiao-liu"
+   },
+   {
+    "name": "Marc van der Meide",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/marc-van-der-meide"
+   },
+   {
+    "name": "Brenda Miranda Xicotencatl",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/brenda-miranda-xicotencatl"
+   },
+   {
+    "name": "Merle Praum",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/merle-praum"
+   },
+   {
+    "name": "Sebastian Richter",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/sebastian-richter"
+   },
+   {
+    "name": "Oscar Rueda",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/oscar-rueda"
+   },
+   {
+    "name": "Emilio Solis Sanchez",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/emilio-solis-sanchez"
+   },
+   {
+    "name": "Jatmiko Wahyudi",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/jatmiko-wahyudi"
+   },
+   {
+    "name": "Feifei Wang",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/feifei-wang"
+   },
+   {
+    "name": "Han Yu",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/han-yu"
+   }
+  ],
+  "former_phd_candidates": [
+   {
+    "name": "Stephanie Cap",
+    "url": "https://hdl.handle.net/1887/5003722"
+   },
+   {
+    "name": "Anniek Kortleve",
+    "url": "https://hdl.handle.net/1887/4310459"
+   },
+   {
+    "name": "Marc Meide",
+    "url": "https://hdl.handle.net/1887/4309052"
+   },
+   {
+    "name": "Chen Tang",
+    "url": "https://hdl.handle.net/1887/4304420"
+   },
+   {
+    "name": "Oscar Rueda",
+    "url": "https://hdl.handle.net/1887/4304407"
+   },
+   {
+    "name": "Kedi Liu",
+    "url": "https://hdl.handle.net/1887/4299367"
+   },
+   {
+    "name": "Shijie Wei",
+    "url": "https://hdl.handle.net/1887/4289906"
+   },
+   {
+    "name": "Carina Harpprecht",
+    "url": "https://hdl.handle.net/1887/4289633"
+   },
+   {
+    "name": "Kedi Liu",
+    "url": "https://scholar.google.com/citations?user=-NtFLDcAAAAJ&hl=en"
+   },
+   {
+    "name": "Carina Harpprecht",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/carina-harpprecht#tab-1"
+   },
+   {
+    "name": "Shijie Wei",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/shijie-wei#tab-1"
+   },
+   {
+    "name": "Antoine Coudard",
+    "url": "https://hdl.handle.net/1887/4260817"
+   },
+   {
+    "name": "Kai Li",
+    "url": "https://hdl.handle.net/1887/4209464"
+   },
+   {
+    "name": "Susan van den Brink",
+    "url": "https://hdl.handle.net/1887/4180546"
+   },
+   {
+    "name": "Irlan Adiyatma Rum",
+    "url": "https://hdl.handle.net/1887/4178024"
+   },
+   {
+    "name": "Natalya Tsoy",
+    "url": "https://hdl.handle.net/1887/4107681"
+   },
+   {
+    "name": "Sander van Nielen",
+    "url": "https://hdl.handle.net/1887/4107092"
+   },
+   {
+    "name": "Suiting Ding",
+    "url": "https://hdl.handle.net/1887/4107483"
+   },
+   {
+    "name": "Levon Amatuni",
+    "url": "https://hdl.handle.net/1887/4103738"
+   },
+   {
+    "name": "Natalya Tsoy",
+    "url": "https://scholar.google.com/citations?user=Uln7kF8AAAAJ&hl=en"
+   },
+   {
+    "name": "Levon Amatuni",
+    "url": "https://scholar.google.com/citations?user=qBM70RQAAAAJ&hl=en"
+   },
+   {
+    "name": "Chen Li",
+    "url": "https://hdl.handle.net/1887/3665462"
+   },
+   {
+    "name": "Nicolas Navarre",
+    "url": "https://www.researchgate.net/profile/Nicolas_Navarre3"
+   },
+   {
+    "name": "Xiaoyang Zhong",
+    "url": "https://hdl.handle.net/1887/3620017"
+   },
+   {
+    "name": "Teun Verhagen",
+    "url": "https://hdl.handle.net/1887/3514615"
+   },
+   {
+    "name": "Franco Donati",
+    "url": "https://hdl.handle.net/1887/3594655"
+   },
+   {
+    "name": "Chengjian Tu",
+    "url": "https://hdl.handle.net/1887/3503659"
+   },
+   {
+    "name": "Yi Lin",
+    "url": "https://scholarlypublications.universiteitleiden.nl/handle/1887/3309976?solr_nav%5Bid%5D=7a652de40c1c7c3c9087&solr_nav%5Bpage%5D=0&solr_nav%5Boffset%5D=0"
+   },
+   {
+    "name": "Xining Yang",
+    "url": "https://scholarlypublications.universiteitleiden.nl/handle/1887/3421496?solr_nav%5Bid%5D=66af56de29627ab89dec&solr_nav%5Bpage%5D=0&solr_nav%5Boffset%5D=2"
+   },
+   {
+    "name": "Viktor Pirmana",
+    "url": "https://scholarlypublications.universiteitleiden.nl/handle/1887/3307830?solr_nav%5Bid%5D=6c712ed67611b209f4f0&solr_nav%5Bpage%5D=0&solr_nav%5Boffset%5D=0"
+   },
+   {
+    "name": "Di Dong",
+    "url": "https://scholarlypublications.universiteitleiden.nl/handle/1887/3188567?solr_nav%5Bid%5D=a7ccb2106d79448b0bb8&solr_nav%5Bpage%5D=0&solr_nav%5Boffset%5D=0"
+   },
+   {
+    "name": "Sebastiaan Deetman",
+    "url": "https://scholarlypublications.universiteitleiden.nl/handle/1887/3245696?solr_nav%5Bid%5D=fc5e970adba84221b0fe&solr_nav%5Bpage%5D=0&solr_nav%5Boffset%5D=0"
+   },
+   {
+    "name": "Chunbo Zhang",
+    "url": "https://scholarlypublications.universiteitleiden.nl/handle/1887/3247305?solr_nav%5Bid%5D=7ebae725fd2610990443&solr_nav%5Bpage%5D=0&solr_nav%5Boffset%5D=0"
+   },
+   {
+    "name": "Zhongxiao Sun",
+    "url": "https://scholarlypublications.universiteitleiden.nl/handle/1887/3180744?solr_nav%5Bid%5D=9c2e5a0e33d2aea814f1&solr_nav%5Bpage%5D=0&solr_nav%5Boffset%5D=0"
+   },
+   {
+    "name": "Glenn Aguilar Hernandez",
+    "url": "https://scholarlypublications.universiteitleiden.nl/handle/1887/3166494?solr_nav%5Bid%5D=3417b3a2e1d2733b6313&solr_nav%5Bpage%5D=0&solr_nav%5Boffset%5D=0"
+   },
+   {
+    "name": "Coen van der Giesen",
+    "url": "https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwi8kPemiP7sAhXBzKQKHW14CogQFjACegQIARAC&url=https%3A%2F%2Fopenaccess.leidenuniv.nl%2Fhandle%2F1887%2F137930&usg=AOvVaw3XTvQn8vLcbKAoUFrpghT0"
+   },
+   {
+    "name": "Juan Wang",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/71554"
+   },
+   {
+    "name": "Rong Yuan",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/62046"
+   },
+   {
+    "name": "Maria Mendoza Beltran",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/66115"
+   },
+   {
+    "name": "Arjan de Koning",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/62063"
+   },
+   {
+    "name": "David Font Vivanco",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/38352"
+   }
   ]
  },
  {
@@ -6493,7 +8312,34 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Jie Hu",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/jie-hu"
+   },
+   {
+    "name": "Exavery Kigosi",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/exavery-kigosi"
+   },
+   {
+    "name": "Matana NG'Weli",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/matana-ngweli"
+   },
+   {
+    "name": "Ester Oloije",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/ester-oloije"
+   },
+   {
+    "name": "Manuela Rueda Trujillo",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/manuela-rueda-trujillo"
+   },
+   {
+    "name": "Jiaxin Zhang",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/jiaxin-zhang"
+   }
+  ],
+  "former_phd_candidates": []
  },
  {
   "name": "Karin Verspui",
@@ -6517,7 +8363,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Martina Vijver",
@@ -6547,6 +8395,150 @@
     "CML",
     "CML Onderzoek"
    ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Surendra Balraadjsing",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/surendra-balraadjsing"
+   },
+   {
+    "name": "Annetrude Boeije",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/annetrude-boeije"
+   },
+   {
+    "name": "Daniëlle van der Burg",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/danielle-van-der-burg"
+   },
+   {
+    "name": "Mirko Forastiere",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/mirko-forastiere"
+   },
+   {
+    "name": "Bartolomeus Häussling Löwgren",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/bartolomeus-haussling-lowgren"
+   },
+   {
+    "name": "Philipp Kropf",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/philipp-kropf"
+   },
+   {
+    "name": "Jesse Ouwehand",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/jesse-ouwehand"
+   },
+   {
+    "name": "Martin van der Plas",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/martin-van-der-plas"
+   },
+   {
+    "name": "Peiyan Qin",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/peiyan-qin"
+   },
+   {
+    "name": "Maximilian Simon",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/maximilian-simon"
+   },
+   {
+    "name": "Kristie Tjokro",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/kristie-tjokro"
+   },
+   {
+    "name": "Paul Vriend",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/paul-vriend"
+   }
+  ],
+  "former_phd_candidates": [
+   {
+    "name": "Surendra Balraadjsing",
+    "url": "https://hdl.handle.net/1887/5006991"
+   },
+   {
+    "name": "Sofie Rasmussen",
+    "url": "https://www.researchgate.net/profile/Sofie-Rasmussen-5"
+   },
+   {
+    "name": "Yuchao Song",
+    "url": "https://scholar.google.com/citations?user=HDhM9OsAAAAJ&hl=en"
+   },
+   {
+    "name": "Tom Nederstigt",
+    "url": "https://www.researchgate.net/profile/Tom-Nederstigt"
+   },
+   {
+    "name": "Fan Zhang",
+    "url": "https://scholar.google.com/citations?user=YLLFG0wAAAAJ&hl=en"
+   },
+   {
+    "name": "Olivier Burggraaff",
+    "url": "https://hdl.handle.net/1887/3497379"
+   },
+   {
+    "name": "Qi Yu",
+    "url": "https://scholar.google.com/citations?user=O0lXUqYAAAAJ&hl=en"
+   },
+   {
+    "name": "Carlos Blanco Rocha",
+    "url": "https://scholarlypublications.universiteitleiden.nl/handle/1887/3455392?solr_nav%5Bid%5D=9cc664155535ad0e22c3&solr_nav%5Bpage%5D=0&solr_nav%5Boffset%5D=0"
+   },
+   {
+    "name": "Pim Wassenaar",
+    "url": "https://hdl.handle.net/1887/3283611"
+   },
+   {
+    "name": "Juan Wu",
+    "url": "https://hdl.handle.net/1887/3247158"
+   },
+   {
+    "name": "Henrik Barmentlo",
+    "url": "https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwjVorKkjf7sAhUQDewKHV80C-oQFjADegQIBxAC&url=https%3A%2F%2Fopenaccess.leidenuniv.nl%2Fhandle%2F1887%2F138079&usg=AOvVaw069nI79a5drZPLwn0P6AY1"
+   },
+   {
+    "name": "Marinda van Pomeren",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/71375"
+   },
+   {
+    "name": "Yujia Zhai",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/78661"
+   },
+   {
+    "name": "Alice Horton",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/81582"
+   },
+   {
+    "name": "Chimere Ohajinwa",
+    "url": "https://openaccess.leidenuniv.nl/handle/1887/66320"
+   },
+   {
+    "name": "Aletta Johanna Verschoor",
+    "url": "https://hdl.handle.net/1887/22695"
+   },
+   {
+    "name": "Hao Qiu",
+    "url": "https://hdl.handle.net/1887/25885"
+   },
+   {
+    "name": "Lan Song",
+    "url": "https://hdl.handle.net/1887/33238"
+   },
+   {
+    "name": "Oleksandra Ieromina",
+    "url": "https://hdl.handle.net/1887/33016"
+   },
+   {
+    "name": "Jing Hua",
+    "url": "https://hdl.handle.net/1887/34955"
+   },
+   {
+    "name": "Yang Liu",
+    "url": "https://hdl.handle.net/1887/35907"
+   },
+   {
+    "name": "Guangchao Chen",
+    "url": "https://hdl.handle.net/1887/55947"
+   },
+   {
+    "name": "Yinlong Xiao",
+    "url": "https://hdl.handle.net/1887/56155"
+   }
   ]
  },
  {
@@ -6571,7 +8563,22 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Mirko Forastiere",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/mirko-forastiere"
+   },
+   {
+    "name": "Manuela Rueda Trujillo",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/manuela-rueda-trujillo"
+   },
+   {
+    "name": "Peng Sun",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/peng-sun"
+   }
+  ],
+  "former_phd_candidates": []
  },
  {
   "name": "Ester van der Voet",
@@ -6608,6 +8615,46 @@
     "CML",
     "CML Onderzoek"
    ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Catrin Böcher",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/catrin-bocher"
+   },
+   {
+    "name": "Martijn van Engelenburg",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/martijn-van-engelenburg"
+   },
+   {
+    "name": "Lingli Hou",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/lingli-hou"
+   }
+  ],
+  "former_phd_candidates": [
+   {
+    "name": "Janneke van Oorschot",
+    "url": "https://scholar.google.com/citations?user=mUuh16MAAAAJ&hl=nl"
+   },
+   {
+    "name": "Teun Verhagen",
+    "url": "https://hdl.handle.net/1887/3514615"
+   },
+   {
+    "name": "Sebastiaan Deetman",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/sebastiaan-deetman"
+   },
+   {
+    "name": "Mingming Hu",
+    "url": "https://www.universiteitleiden.nl/medewerkers/mingming-hu"
+   },
+   {
+    "name": "Estelle Gervais",
+    "url": "https://www.researchgate.net/scientific-contributions/Estelle-Gervais-2154223956"
+   },
+   {
+    "name": "Rene Kleijn",
+    "url": "https://www.universiteitleiden.nl/medewerkers/rene-kleijn"
+   }
   ]
  },
  {
@@ -6637,7 +8684,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Paul Vriend",
@@ -6666,7 +8715,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Harmjan de Vries",
@@ -6695,7 +8746,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Lotte de Vries",
@@ -6719,7 +8772,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Aymara Wagner",
@@ -6748,7 +8803,9 @@
     "CML",
     "Industrial Ecology HGL"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Jatmiko Wahyudi",
@@ -6778,7 +8835,9 @@
     "CML",
     "Industrial Ecology HGL"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Feifei Wang",
@@ -6807,7 +8866,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Jiahui Wang",
@@ -6836,7 +8897,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Ranran Wang",
@@ -6868,7 +8931,30 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Bertram de Boer",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/bertram-de-boer"
+   },
+   {
+    "name": "Rosalie Hagenaars",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/rosalie-hagenaars"
+   },
+   {
+    "name": "Lingli Hou",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/lingli-hou"
+   },
+   {
+    "name": "Emilio Solis Sanchez",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/emilio-solis-sanchez"
+   },
+   {
+    "name": "Feifei Wang",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/feifei-wang"
+   }
+  ],
+  "former_phd_candidates": []
  },
  {
   "name": "Hauke Ward",
@@ -6898,6 +8984,18 @@
     "CML",
     "Industriële Ecologie"
    ]
+  ],
+  "phd_candidates": [
+   {
+    "name": "Angela Caredda",
+    "url": "https://www.universiteitleiden.nl/en/staffmembers/angela-caredda"
+   }
+  ],
+  "former_phd_candidates": [
+   {
+    "name": "Suiting Ding",
+    "url": "https://www.universiteitleiden.nl"
+   }
   ]
  },
  {
@@ -6926,7 +9024,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Merlijn van Weerd",
@@ -6975,7 +9075,9 @@
     "CML",
     "CML Education"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Shijie Wei",
@@ -7001,7 +9103,9 @@
   "orcid": "",
   "units": [
    []
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Nynke Weinreich",
@@ -7024,7 +9128,9 @@
     "CML",
     "CML General"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Hidde Weistra",
@@ -7047,7 +9153,9 @@
   "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/w/weistra-hidde-2-cml.jpg/weistra-hidde-2-cml.jpg/d200x250",
   "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/hidde-weistra",
   "orcid": "",
-  "units": []
+  "units": [],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Jasper Williams",
@@ -7070,7 +9178,9 @@
     "CML",
     "CML General"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Niels van der Windt",
@@ -7100,7 +9210,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Che Xiao",
@@ -7135,7 +9247,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Brenda Miranda Xicotencatl",
@@ -7160,7 +9274,9 @@
   "photo_url": "https://www.universiteitleiden.nl/binaries/content/gallery/ul2/portraits/science/x/brenda-miranda-xicotencatl.jpg/brenda-miranda-xicotencatl.jpg/d200x250",
   "profile_url": "https://www.universiteitleiden.nl/en/staffmembers/brenda-miranda-xicotencatl",
   "orcid": "0000-0003-0714-6697",
-  "units": []
+  "units": [],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Tales Yamamoto",
@@ -7188,7 +9304,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Han Yu",
@@ -7216,7 +9334,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Zihao Yuan",
@@ -7246,7 +9366,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Maarten van 't Zelfde",
@@ -7283,7 +9405,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Jiaxin Zhang",
@@ -7310,7 +9434,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Jianhong Zhou",
@@ -7339,7 +9465,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Jinhui Zhou",
@@ -7368,9 +9496,10 @@
    [
     "CML",
     "Environmental Biology"
-   ],
-   []
-  ]
+   ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Droovi De Zilva",
@@ -7399,7 +9528,9 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Kimber Zonneveld",
@@ -7428,7 +9559,9 @@
     "CML",
     "Environmental Biology"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Marleen Zwetsloot",
@@ -7451,7 +9584,9 @@
     "CML",
     "CML Education"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  },
  {
   "name": "Aysegül Çelik",
@@ -7478,6 +9613,8 @@
     "CML",
     "Industriële Ecologie"
    ]
-  ]
+  ],
+  "phd_candidates": [],
+  "former_phd_candidates": []
  }
 ]
